@@ -1,0 +1,9 @@
+sky step: left as it is (tiles agree within 2 against the GPT take; the step is local to the seam)
+pixels that move in the loop: 2.8% of the stage
+  sky band y<110: 15.4%
+  gate: 5.1%
+  floor y>330: 0.1%
+loop join: frame 96 equals frame 0: True
+changed px per frame: min 744, median 2218, max 8227
+colours across the loop: 242 (still 238)
+mp4: C:\Users\jacob\AppData\Local\Temp\claude\568d232d187621f3\85587991-1dfc-4803-9689-e73f8dfab691\scratchpad\bloodridge\motion\stage1-loop.mp4 (2008 KB)

@@ -1,0 +1,171 @@
+{
+ "note": "Bloodridge stage 2, more life (s27). Numbers are Claude's starting values, Jacob's to change.",
+ "watcher_creep": {
+  "watcher": 0,
+  "step_px": 3,
+  "step_frames": 3,
+  "distance_px": 54,
+  "bob_px": 1,
+  "preview_out": [
+   96,
+   150
+  ],
+  "preview_back": [
+   222,
+   276
+  ],
+  "note": "slide right in 3 px steps, 1 px bob every other step, wait, slide back; in the game every 15 to 25 s"
+ },
+ "vulture": {
+  "idle": "more/vulture_idle.png",
+  "flap": "more/vulture_flap.png",
+  "frame": [
+   48,
+   48
+  ],
+  "top_left": [
+   1148,
+   26
+  ],
+  "idle_hold": 3,
+  "flap_hold": 2,
+  "flap_every_frames": 96
+ },
+ "flies": {
+  "skulls": [
+   [
+    232,
+    186
+   ],
+   [
+    1118,
+    208
+   ]
+  ],
+  "count": 8,
+  "dark": [
+   24,
+   16,
+   18
+  ],
+  "wing": [
+   170,
+   160,
+   165
+  ],
+  "note": "as s16: orbits rx 9..15, ry 4..6, periods 24/32/36/48, a 1.5 px buzz; the wing pixel on every other frame"
+ },
+ "scarabs": {
+  "file": "more/flyer_fly.png",
+  "frame": [
+   24,
+   24
+  ],
+  "passes": [
+   {
+    "start": 20,
+    "y": 236,
+    "px_per_frame": -7
+   },
+   {
+    "start": 160,
+    "y": 196,
+    "px_per_frame": 6,
+    "flipped": true
+   }
+  ],
+  "bob": "6 px sine, t / 7"
+ },
+ "boats": [
+  {
+   "loop": "boat3",
+   "top_left": [
+    960,
+    4
+   ],
+   "px_per_frame": 0.15,
+   "draw_only_on": "clouds_show_mask.png"
+  },
+  {
+   "loop": "boat2",
+   "top_left": [
+    420,
+    30
+   ],
+   "px_per_frame": 0.2,
+   "draw_only_on": "clouds_show_mask.png"
+  }
+ ],
+ "cave": {
+  "eyes": [
+   [
+    679,
+    291
+   ],
+   [
+    707,
+    281
+   ]
+  ],
+  "eye_colour": [
+   216,
+   77,
+   87
+  ],
+  "eyes_off": 112,
+  "bats_from": [
+   690,
+   300
+  ],
+  "bat_burst_frame": 118,
+  "bats": 9,
+  "bat_file": "more/bat_flap.png",
+  "note": "eyes blink (2 frames shut every 64), go dark, then 9 bats leave the cave mouth on fanned paths up and out at 5 to 7.5 px a frame with a flutter; in the game every 20 to 40 s"
+ },
+ "shafts": {
+  "from_eclipse": true,
+  "angles_deg": [
+   152,
+   138,
+   121,
+   58,
+   41,
+   27
+  ],
+  "widths_deg": [
+   2.2,
+   1.6,
+   1.4,
+   1.4,
+   1.8,
+   2.2
+  ],
+  "rows": [
+   151,
+   364
+  ],
+  "warm": [
+   255,
+   120,
+   84
+  ],
+  "blend_per_level": 0.08,
+  "levels": [
+   1,
+   2,
+   2,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "hold": 6
+ },
+ "wind": {
+  "petals": 26,
+  "embers": 16,
+  "sand_streaks": 22,
+  "note": "see Particles and s11_compose.Sand"
+ }
+}

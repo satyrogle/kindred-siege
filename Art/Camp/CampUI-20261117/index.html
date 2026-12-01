@@ -1,0 +1,247 @@
+<title>Kindred Siege Camp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap">
+<style>
+/* layout: one stage at the game's own aspect (camp 1376x768, Pal screens 1440x900), a thin bar above, the five faces below */
+:root {
+  --deep: #070816;
+  --night: #0e1230;
+  --panel: #151a3d;
+  --line: #2b3266;
+  --gold: #f2c46d;
+  --gold-dim: #a07a3c;
+  --cyan: #9fe6ff;
+  --ink: #ece4d2;
+  --muted: #9aa2c8;
+  --font-title: "Jersey 10", "Silkscreen", ui-monospace, monospace;
+  --font-label: "Silkscreen", ui-monospace, monospace;
+  --font-body: "Pixelify Sans", ui-monospace, "Courier New", monospace;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body {
+  background: var(--deep);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px 20px;
+  box-sizing: border-box;
+}
+.app { max-width: 1440px; margin: 0 auto; display: grid; gap: 12px; }
+
+.bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 40px; }
+.brand { font-family: var(--font-label); color: var(--gold); letter-spacing: .12em; font-size: 13px; }
+.where { font-family: var(--font-title); font-size: 30px; line-height: 1; color: var(--ink); letter-spacing: .04em; flex: 1 1 auto; min-width: 0; }
+.where small { font-family: var(--font-label); font-size: 12px; color: var(--muted); letter-spacing: .1em; margin-left: 10px; }
+.btn {
+  font-family: var(--font-label); font-size: 13px; letter-spacing: .08em; color: var(--gold);
+  background: var(--panel); border: 2px solid var(--gold-dim); padding: 8px 14px; cursor: pointer;
+}
+.btn:hover { border-color: var(--gold); }
+.btn:focus-visible, .hot:focus-visible, .face:focus-visible, .portal:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+.stage { position: relative; width: 100%; background: #000; container-type: inline-size; overflow: hidden; }
+.stage.camp { aspect-ratio: 1376 / 768; }
+.stage.screen { aspect-ratio: 1440 / 900; }
+.stage video, .stage img.full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block; }
+
+/* the camp's clickable people: the kit's gold corner brackets, a name tag above */
+.hot { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; }
+.hot::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .12s;
+  background:
+    linear-gradient(var(--gold), var(--gold)) left top / 12px 3px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left top / 3px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right top / 12px 3px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right top / 3px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left bottom / 12px 3px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left bottom / 3px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right bottom / 12px 3px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right bottom / 3px 12px no-repeat;
+}
+.hot:hover::before, .hot:focus-visible::before { opacity: 1; }
+.tag {
+  position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px); white-space: nowrap;
+  font-family: var(--font-label); font-size: clamp(8px, 1.05cqw, 13px); letter-spacing: .08em; color: var(--ink);
+  background: rgba(7, 8, 22, .82); border: 1px solid var(--gold-dim); padding: 3px 7px; pointer-events: none;
+  opacity: .78; transition: opacity .12s;
+}
+.tag b { color: var(--gold); font-weight: 400; margin-left: 6px; }
+.hot:hover .tag, .hot:focus-visible .tag { opacity: 1; border-color: var(--gold); }
+
+/* hotspots over a locked screen's own portrait column */
+.portal { position: absolute; background: none; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.portal:hover { border-color: var(--cyan); }
+
+.chip {
+  position: absolute; left: 1.4cqw; bottom: 1.4cqw; font-family: var(--font-label); font-size: clamp(8px, .9cqw, 12px);
+  letter-spacing: .1em; color: var(--gold); background: rgba(7, 8, 22, .85); border: 1px solid var(--gold-dim); padding: 3px 8px;
+}
+
+/* a screen not drawn yet, in the kit's colours: starfield, gold title, the Pal, the three ideas to pick from */
+.todo {
+  position: absolute; inset: 0; display: grid; grid-template-columns: 34% 1fr; gap: 3cqw; padding: 3.2cqw 3.6cqw;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 12%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 64%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 82%, #cfe8ff 50%, transparent 51%),
+    radial-gradient(60% 70% at 18% 72%, rgba(80, 140, 255, .18), transparent 70%),
+    linear-gradient(160deg, #10153a, var(--deep) 70%);
+}
+.todo h2 { font-family: var(--font-title); font-weight: 400; color: var(--gold); font-size: clamp(30px, 6.4cqw, 92px); line-height: .9; margin: 0; letter-spacing: .03em; }
+.todo .who { font-family: var(--font-label); color: var(--muted); font-size: clamp(9px, 1.1cqw, 15px); letter-spacing: .14em; margin-top: .6cqw; padding-bottom: .8cqw; border-bottom: 1px solid var(--gold-dim); }
+.todo .left { display: flex; flex-direction: column; min-width: 0; }
+.todo .figure { flex: 1; display: grid; place-items: end center; position: relative; min-height: 0; }
+.todo .figure::after { content: ""; position: absolute; bottom: 0; width: 70%; height: 6%; background: radial-gradient(closest-side, rgba(159, 230, 255, .35), transparent); }
+.todo .figure img { image-rendering: pixelated; height: 78%; max-height: 100%; width: auto; max-width: 100%; position: relative; z-index: 1; }
+.todo .right { display: flex; flex-direction: column; gap: 1.2cqw; min-width: 0; }
+.todo .state { align-self: flex-start; font-family: var(--font-label); font-size: clamp(9px, 1cqw, 13px); letter-spacing: .12em; color: var(--deep); background: var(--gold); padding: 4px 10px; }
+.todo .job { font-size: clamp(12px, 1.35cqw, 18px); color: var(--ink); margin: 0; }
+.ideas { display: grid; gap: 1cqw; }
+.idea { background: rgba(21, 26, 61, .86); border: 2px solid var(--line); padding: 1cqw 1.3cqw; }
+.idea h3 { margin: 0 0 .4cqw; font-family: var(--font-label); font-weight: 400; color: var(--gold); font-size: clamp(10px, 1.2cqw, 16px); letter-spacing: .08em; }
+.idea h3 span { color: var(--muted); margin-right: 8px; }
+.idea p { margin: 0; font-size: clamp(11px, 1.12cqw, 15px); line-height: 1.35; color: var(--ink); }
+@container (max-width: 760px) {
+  .todo { position: static; grid-template-columns: 1fr; padding: 18px; }
+  .todo .figure { height: 180px; flex: none; }
+}
+.stage.screen:has(.todo) { aspect-ratio: auto; }
+@media (min-width: 761px) { .stage.screen:has(.todo) { aspect-ratio: 1440 / 900; } }
+
+/* the five faces: every screen one click from every other */
+.faces { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.face {
+  display: grid; grid-template-columns: 44px auto; align-items: center; gap: 8px; background: var(--panel);
+  border: 2px solid var(--line); padding: 4px 12px 4px 4px; cursor: pointer; color: var(--ink);
+  font-family: var(--font-label); font-size: 12px; letter-spacing: .06em; text-align: left;
+}
+.face img { width: 44px; height: 46px; object-fit: cover; display: block; }
+.face small { display: block; color: var(--muted); font-size: 10px; margin-top: 2px; }
+.face:hover { border-color: var(--gold-dim); }
+.face[aria-current="page"] { border-color: var(--gold); background: #1d2350; }
+.note { color: var(--muted); font-size: 13px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .hot::before, .tag { transition: none; } }
+</style>
+
+<div class="app">
+  <div class="bar">
+    <span class="brand">KINDRED SIEGE</span>
+    <span class="where" id="where">CAMP</span>
+    <button class="btn" id="back" type="button" hidden>Back to camp (Esc)</button>
+  </div>
+  <div class="stage camp" id="stage"></div>
+  <nav class="faces" id="faces" aria-label="Screens"></nav>
+  <p class="note" id="note">Click anyone in the camp to open their screen.</p>
+</div>
+
+<script>
+const CAMP = { w: 1376, h: 768 };
+const SCR = { w: 1440, h: 900 };
+const PEOPLE = {
+  leader: { name: "The Leader", screen: "WAR TABLE", face: "p-leader.png", box: [636, 198, 704, 302] },
+  butcher: { name: "The Butcher", screen: "FORGE", face: "p-butcher.png", box: [300, 268, 452, 424] },
+  glutton: { name: "The Glutton", screen: "TALENTS", face: "p-glutton.png", box: [985, 330, 1200, 472] },
+  shade: { name: "The Shade", screen: "COMMANDS", face: "p-shade.png", box: [285, 455, 420, 692] },
+  whisperer: { name: "The Whisperer", screen: "SQUAD", face: "p-whisperer.png", box: [1098, 498, 1292, 662] }
+};
+const COL = [[1288, 185, 1404, 305], [1288, 325, 1404, 445], [1288, 465, 1404, 585], [1288, 605, 1404, 725]];
+const SCREENS = {
+  glutton: { locked: "LOCKED 29 OCT, ROUND 22", video: "glutton.mp4", poster: "glutton.png", column: ["butcher", "shade", "whisperer"] },
+  whisperer: { locked: "LOCKED 31 OCT, POD ROUND 6", img: "whisperer.png", column: ["butcher", "shade", "glutton"] },
+  leader: { locked: "ROUND 1, THE TABLE, NOT LOCKED", img: "wartable.png", column: ["butcher", "glutton", "shade", "whisperer"], fresh: true },
+  butcher: { locked: "ROUND 1, THE POUR, NOT LOCKED", img: "forge.png", column: ["glutton", "shade", "whisperer"], fresh: true },
+  shade: { locked: "ROUND 1, THE FOUR HANDS, NOT LOCKED", img: "commands.png", column: ["butcher", "glutton", "whisperer"], fresh: true }
+};
+const ORDER = ["leader", "butcher", "glutton", "shade", "whisperer"];
+const stage = document.getElementById("stage");
+const where = document.getElementById("where");
+const back = document.getElementById("back");
+const note = document.getElementById("note");
+const faces = document.getElementById("faces");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function pct(box, base) {
+  const [x0, y0, x1, y1] = box;
+  return `left:${x0 / base.w * 100}%;top:${y0 / base.h * 100}%;width:${(x1 - x0) / base.w * 100}%;height:${(y1 - y0) / base.h * 100}%`;
+}
+function video(src, poster) {
+  const v = document.createElement("video");
+  Object.assign(v, { src, poster, muted: true, loop: true, playsInline: true, autoplay: !still });
+  v.setAttribute("muted", "");
+  v.setAttribute("aria-hidden", "true");
+  return v;
+}
+function camp() {
+  stage.className = "stage camp";
+  stage.replaceChildren(video("camp.mp4", "camp-poster.png"));
+  for (const id of ORDER) {
+    const p = PEOPLE[id];
+    const b = document.createElement("button");
+    b.className = "hot"; b.type = "button"; b.style.cssText = pct(p.box, CAMP);
+    b.setAttribute("aria-label", `Open ${p.name}'s ${p.screen}`);
+    b.innerHTML = `<span class="tag">${p.name.toUpperCase()}<b>${p.screen}</b></span>`;
+    b.addEventListener("click", () => go(id));
+    stage.append(b);
+  }
+  where.innerHTML = "CAMP";
+  note.textContent = "Click anyone in the camp to open their screen.";
+}
+function screen(id) {
+  const s = SCREENS[id], p = PEOPLE[id];
+  stage.className = "stage screen";
+  stage.replaceChildren();
+  if (s.locked) {
+    if (s.video) stage.append(video(s.video, s.poster));
+    else { const i = new Image(); i.src = s.img; i.className = "full"; i.alt = `${p.name}'s ${p.screen} screen`; stage.append(i); }
+    // four portraits sit tighter (step 126 from y 182) so the fourth clears the squad strip
+    const col = s.column.length === 4 ? [0, 1, 2, 3].map(k => [1288, 182 + 126 * k, 1404, 306 + 126 * k]) : COL;
+    s.column.forEach((other, k) => {
+      const b = document.createElement("button");
+      b.className = "portal"; b.type = "button"; b.style.cssText = pct(col[k], SCR);
+      b.setAttribute("aria-label", `Open ${PEOPLE[other].name}'s ${PEOPLE[other].screen}`);
+      b.addEventListener("click", () => go(other));
+      stage.append(b);
+    });
+    const c = document.createElement("span"); c.className = "chip"; c.textContent = s.locked; stage.append(c);
+    note.textContent = s.fresh
+      ? "Round 1, not locked yet. The portraits on its right open the other Pals."
+      : "Locked screen. The portraits on its right open the other Pals.";
+  } else {
+    const t = document.createElement("div"); t.className = "todo";
+    t.innerHTML = `
+      <div class="left"><h2>${p.screen}</h2><div class="who">${p.name.toUpperCase()}</div>
+        <div class="figure"><img src="${s.sprite}" alt="${p.name}"></div></div>
+      <div class="right"><span class="state">NOT DRAWN YET: PICK AN IDEA</span><p class="job">${s.job}</p>
+        <div class="ideas">${s.ideas.map((d, k) => `<div class="idea"><h3><span>IDEA ${k + 1}</span>${d[0].toUpperCase()}</h3><p>${d[1]}</p></div>`).join("")}</div></div>`;
+    stage.append(t);
+    note.textContent = "Not drawn yet. Pick one of the three ideas in the chat and it gets painted in the locked screens' style.";
+  }
+  where.innerHTML = `${p.screen}<small>${p.name.toUpperCase()}</small>`;
+}
+function draw() {
+  const id = location.hash.slice(1);
+  const on = SCREENS[id] ? id : "camp";
+  if (on === "camp") camp(); else screen(on);
+  back.hidden = on === "camp";
+  for (const b of faces.children) b.setAttribute("aria-current", b.dataset.id === on ? "page" : "false");
+}
+function go(id) { if (location.hash.slice(1) === id) draw(); else location.hash = id; }
+
+for (const id of ["camp", ...ORDER]) {
+  const b = document.createElement("button");
+  b.className = "face"; b.type = "button"; b.dataset.id = id;
+  b.innerHTML = id === "camp"
+    ? `<img src="camp-poster.png" alt="" style="object-position:48% 30%"><span>CAMP<small>THE FIVE</small></span>`
+    : `<img src="${PEOPLE[id].face}" alt=""><span>${PEOPLE[id].screen}<small>${PEOPLE[id].name.toUpperCase()}</small></span>`;
+  b.addEventListener("click", () => go(id === "camp" ? "" : id));
+  faces.append(b);
+}
+back.addEventListener("click", () => go(""));
+addEventListener("keydown", e => { if (e.key === "Escape") go(""); });
+addEventListener("hashchange", draw);
+draw();
+</script>

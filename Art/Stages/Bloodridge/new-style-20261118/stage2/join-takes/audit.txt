@@ -1,0 +1,4 @@
+v5       line rows p10/50/90 [337, 361, 362] | foot band sat 0.70, floor sat 0.68 | men 32: contrast 33 (under 20: 4), busy 15.8; back lane contrast 19 busy 23.5
+block    line rows p10/50/90 [303, 329, 361] | foot band sat 0.67, floor sat 0.59 | men 32: contrast 36 (under 20: 5), busy 16.8; back lane contrast 13 busy 21.1
+take 1   line rows p10/50/90 [303, 324, 357] | foot band sat 0.68, floor sat 0.55 | men 32: contrast 37 (under 20: 2), busy 16.4; back lane contrast 29 busy 22.6
+take 2   line rows p10/50/90 [305, 332, 371] | foot band sat 0.69, floor sat 0.55 | men 32: contrast 38 (under 20: 5), busy 18.4; back lane contrast 19 busy 25.6

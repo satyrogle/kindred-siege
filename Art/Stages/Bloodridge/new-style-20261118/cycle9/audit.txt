@@ -1,0 +1,11 @@
+preview: 288 frames (24 s); drawn loops: banner_caravan, banner_left, boat1, boat2, boat3, ox, tents, tower, wall_left; clouds: 29 pieces, 26583 px, 0.17 / 0.08 px a frame above / below row 50
+pixels that move: 8.8% of the stage (round 2: 2.4%; Living Worlds' Mirror Pond: 4.9%)
+  sky y<110: 44.2%
+  land y 110..296: 4.1%
+  gate: 10.5%
+  floor y>=296: 2.3%
+changes a second, worst pixel outside fires and effects: 6.1 (limit 4); 1157 px over 4
+changed px a frame: min 1204, median 8985, max 47966 (round 2: 184, 2178, 9531)
+join: frame 288 differs from frame 0 at 34990 px, 34990 of them in the sky above row 110 (the clouds drift on)
+colours across the loop: 1251 (still 483)
+mp4: C:\Users\jacob\AppData\Local\Temp\claude\568d232d187621f3\85587991-1dfc-4803-9689-e73f8dfab691\scratchpad\bloodridge\cycle9\stage1-loop.mp4 (9542 KB)

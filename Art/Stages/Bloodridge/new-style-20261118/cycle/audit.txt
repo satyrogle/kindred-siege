@@ -1,0 +1,10 @@
+pixels that move: 2.5% of the stage (Living Worlds' Mirror Pond: 4.9%)
+  sky band y<110: 12.6%
+  gate: 4.8%
+  floor y>330: 0.1%
+changes a second, worst pixel outside the fires: 3.0 (limit 4); inside the fires: 6.0
+pixels outside the fires over 4 a second: 0
+changed px a frame: min 533, median 2217, max 9578 (round 1: 744, 2218, 8227)
+loop join: frame 96 equals frame 0: True
+colours across the loop: 941 (still 238)
+mp4: C:\Users\jacob\AppData\Local\Temp\claude\568d232d187621f3\85587991-1dfc-4803-9689-e73f8dfab691\scratchpad\bloodridge\cycle\stage1-loop.mp4 (1750 KB)

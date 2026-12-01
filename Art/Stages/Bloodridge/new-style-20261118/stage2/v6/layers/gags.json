@@ -1,0 +1,126 @@
+{
+ "note": "Bloodridge stage 2 floor gags (s29). Numbers are Claude's starting values, Jacob's to change.",
+ "ground_y": 742,
+ "near_left_bush_redrawn_over": "near_corners.png where y > 600 and x < 270",
+ "fruit": {
+  "file": "gags/doum_fruit.png",
+  "drop_from": [
+   60,
+   545
+  ],
+  "frames": [
+   24,
+   40,
+   52,
+   60,
+   78
+  ],
+  "xs": [
+   60,
+   120,
+   160,
+   238
+  ],
+  "bounces_px": [
+   18,
+   6
+  ],
+  "in_game_trigger": "a heavy hit within 120 px of the near left palm, or every 30 to 60 s"
+ },
+ "scarab": {
+  "walk": "gags/scarab_walk.png",
+  "dead": "gags/scarab_dead.png",
+  "frame": [
+   32,
+   24
+  ],
+  "frames": {
+   "walk_out": 90,
+   "push": 130,
+   "arrow": 178,
+   "get_up": 232,
+   "sneak": 250,
+   "gone": 288
+  },
+  "start_x": 140,
+  "pushed_to_x": 262,
+  "note": "the fruit sits where stage 1's dung ball was (sprite x 19.5, y 16.5); plays dead as s16, legs twitching (frames 7 and 8 every 3 frames); sneaks home mirrored at 3.2 px a frame",
+  "in_game_trigger": "also plays dead when a blow lands within 40 px"
+ },
+ "arrow": {
+  "from_xy": [
+   1000,
+   120
+  ],
+  "lands": [
+   284,
+   742
+  ],
+  "flight_frames": 8,
+  "length_px": 20,
+  "buried_px": 4,
+  "quiver": [
+   1,
+   -1,
+   1,
+   0,
+   -1,
+   0,
+   1,
+   0
+  ],
+  "colours": {
+   "shaft": [
+    164,
+    124,
+    80
+   ],
+   "head": [
+    70,
+    60,
+    56
+   ],
+   "feathers": [
+    150,
+    34,
+    34
+   ]
+  }
+ },
+ "fox": {
+  "file": "gags/fox.png",
+  "burrow": [
+   330,
+   388
+  ],
+  "hold": 3,
+  "sequence": [
+   [
+    10,
+    18,
+    "up"
+   ],
+   [
+    178,
+    182,
+    "down"
+   ],
+   [
+    214,
+    222,
+    "half"
+   ],
+   [
+    230,
+    238,
+    "up"
+   ],
+   [
+    276,
+    284,
+    "down"
+   ]
+  ],
+  "note": "rises out of the hole (clipped at the hole's row); ducks when a hit or an arrow lands within 150 px; peeks back eyes first"
+ }
+}

@@ -1,0 +1,6 @@
+stage 1  walk area spread 14.5, busyness in 12 px blocks 8.0, road 16.5, sand 12.7
+v5       walk area spread 14.0, busyness in 12 px blocks 8.4, road 16.4, sand 12.6
+A        walk area spread 15.5, busyness in 12 px blocks 8.2, road 21.5, sand 10.2
+A quiet  walk area spread 6.6, busyness in 12 px blocks 3.4, road 7.7, sand 5.5
+A        line rows p10/50/90 [304, 330, 361] | foot band sat 0.52, floor sat 0.59 | men 32: contrast 36 (under 20: 3), busy 17.5; back lane contrast 27 busy 21.2
+A quiet  line rows p10/50/90 [304, 330, 361] | foot band sat 0.52, floor sat 0.60 | men 32: contrast 41 (under 20: 3), busy 8.8; back lane contrast 28 busy 20.7

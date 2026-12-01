@@ -1,0 +1,4 @@
+plague patch: 51800 px; hands: 17 (9 round their 3 men caught, 8 scattered); 3 designs
+frames: 113 (9.4 s); the relic shard is a stand in for the Spells chat's relic
+mp4: C:\Users\jacob\AppData\Local\Temp\claude\568d232d187621f3\85587991-1dfc-4803-9689-e73f8dfab691\scratchpad\bloodridge\plague\attack\attack.mp4 (5717 KB)
+look frames: [18, 25, 26, 31, 53, 96]

@@ -1,0 +1,33 @@
+far strip: 22737 old floor px take the floor tiles
+far0       dx +300 dy  +0 ring diff 54, 4181 px
+far1       dx +146 dy +16 ring diff 41, 4513 px
+far2       dx -166 dy  +8 ring diff 36, 2007 px
+far3       dx -604 dy  +0 ring diff 41, 2036 px
+far4a      dx -330 dy  +0 ring diff 47, 1791 px
+far4b      dx -616 dy  +0 ring diff 43, 1894 px
+far5       dx -122 dy +48 ring diff 71, 2906 px
+far6       dx -538 dy  +0 ring diff 31, 1531 px
+far7       dx -460 dy  +0 ring diff 28, 722 px
+far8       dx -558 dy  +0 ring diff 23, 914 px
+far9       dx -544 dy +16 ring diff 29, 582 px
+far10      dx -330 dy  +0 ring diff 17, 399 px
+far11      dx -118 dy  +0 ring diff 28, 985 px
+near0      dx -674 dy  +0 ring diff 24, 2112 px
+near1      dx  -94 dy -16 ring diff 25, 3249 px
+near2      dx -320 dy +48 ring diff 64, 6157 px
+near3a     dx -308 dy  +8 ring diff 42, 9630 px
+near3b     dx -310 dy  +8 ring diff 26, 7817 px
+near4      dx  -58 dy  +0 ring diff 24, 2301 px
+near5      dx -274 dy  +0 ring diff 16, 3718 px
+near6      dx -670 dy  +0 ring diff 33, 4467 px
+near7      dx +688 dy  +0 ring diff 21, 1816 px
+near8      dx +214 dy  +0 ring diff 18, 1104 px
+near9      dx +300 dy  +0 ring diff 25, 1555 px
+near10     dx +156 dy  +0 ring diff 46, 4959 px
+near11     dx +254 dy +64 ring diff 71, 42538 px
+shadow px put back after fills: 3072
+shadow930  dx -604 dy  +0 ring diff 32, 13725 px
+shadow 860: 3431 px at [0.769, 0.776, 1.074] of the sand
+pink and red specks: 1028 px
+pale rim px under the right tree line: 669
+colours: v3 431, v5 433

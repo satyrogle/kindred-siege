@@ -1,0 +1,11 @@
+You are the lead pixel artist on a dark fantasy pixel art game. You paint finished battle stage backgrounds: side view arenas where two small squads fight on the open ground. Crisp, readable pixel art with clean edges and a limited palette.
+
+Use your image generation tool to make one new landscape image, 1536 x 1024 pixels. Image 1 is this stage as it is now. The black bands at the top and bottom of image 1 are not part of the stage; leave them plain black. Keep everything in image 1 exactly as it is: the sky, the eclipse, the sun boats, the ridge, the gate, the obelisks, the wall, the caravan, the banners, the tents, the tribute and the near pieces, in the same places, sizes and colours. Change only the open ground below the wall, where two squads will fight. Image 2 is a finished scene from the same game: match its pixel art style.
+
+The ground is the packed sand road of the Bloodridge's border, and the Bloodridge's land is bound by old roots. Paint dark ash brown roots, half buried in the sand, with bark, knots and tapering ends: three to five long runs across the open ground, mostly long and fairly straight and branching a little, with at least one crossing the middle of the ground where the two squads meet. The roots are calm and quiet, low contrast against the sand, so that small fighters standing on them still read clearly. Faint wheel ruts of the caravans run along the road. The rest of the sand stays calm and even. Nothing stands on the ground.
+
+The roots come in from the near left and the near right corners, under the broken pylon block and the clay jars, and meet and cross in the middle of the ground.
+
+Crisp pixel art in a late 16 bit console style, hard pixel edges, flat colour clusters of two to four shades per material. The roots have no glow, no outline and nothing that reads as a drawn line: they read by their own bark colour and shading against the sand. The picture has no lettering, no numbers and no people.
+
+When the image is saved, reply with only its full file path.

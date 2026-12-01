@@ -1,0 +1,27 @@
+You are the lead pixel artist on a dark fantasy pixel art game. You recolour finished battle stages so that every stage of one region shares one look. When you recolour a picture you keep every shape exactly where it is.
+
+Use your image generation tool to create ONE new image, 1536 x 1024 pixels: a recolour of image 1. The black bands at the top and bottom of both images are not part of them; leave them plain black. Image 1 is stage 2 of the region, a small desert forest on the road to a cave. Image 2 is stage 1 of the same region, the border gate, finished and approved: the whole of image 1 takes its colours from image 2. Match image 2's colours and how light and dark it is, not its content.
+
+Keep everything in image 1 exactly as it is drawn: the same composition, every object the same size, shape and place, the same 16 bit pixel art style, the same wide picture shape. Keep the sky and its clouds, the eclipse, the citadel on the far hill, the canyon cliffs and the cave mouth, the thorn trees with their skulls and bandages, the palms, the bushes, the four hooded figures, the old stone road, the sand between the trees and the open ground, the long palm shadows, and the palms and bushes in the near corners. No characters, no text, no interface.
+
+Change only the colours, like this, each from image 2:
+
+The sky becomes image 2's sky: deep indigo blue violet (#3D467B, #3A3E6E, #423C6A) with lavender clouds (#685987, #666098, #936E9B), and red only close around the eclipse.
+
+The canyon cliffs recede like image 2's distant mesas: dusky lavender violet (#594B75, #6B5882, #604F79) with warm rose red light only on their tops and edges (#7C4D65, #8E5F80). The cave mouth stays near black.
+
+The dark thicket behind the trees becomes image 2's dark wall stone: charcoal plum (#2E1C23, #452D35, #3A272E, #180C0F).
+
+The thorn tree bark and the palm trunks become image 2's pale bone and cloth: #ECBB8B in the light, #B87C5E and #936454 in shade. The bandages are the cream of image 2's drapes (#C48864), the ram skulls its bone.
+
+The pink bushes become image 2's deep banner red, muted: #9C4229 in the light, #5A1D21 and #391D1C in shade.
+
+The palm crowns turn a dull dark olive khaki, no brighter than image 2's canvas in shade (#633E42, #8F5742 are image 2's canvas; keep the leaves just as dull).
+
+The hooded figures stay dark cloth, their eyes small embers.
+
+The sand, between the trees and on the open ground, is exactly image 2's sand: #CC7246, #BF6A46, #AE6349, #A25D49 in the light, and the violet brown of image 2's gate shadow in the shade (#5F3D4A, #593946, #684045). The road slabs are image 2's causeway stone (#9D5843, #B56343, #8E4D39).
+
+Shade every surface in two or three flat tones from that one small palette. The open ground stays calm and muted so the small fighters standing on it read clearly.
+
+Do not write code, run commands, or create or edit any files. When the image is made, reply with only its full file path.

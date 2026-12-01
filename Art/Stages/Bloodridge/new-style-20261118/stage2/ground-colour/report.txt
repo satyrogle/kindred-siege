@@ -1,0 +1,4 @@
+quiet A        hue gap   7 deg, ground light 111 (94..124), men px lost in it 12%
+1 COOL SHADE   hue gap  44 deg, ground light 72 (66..77), men px lost in it 0% (30674 stage 1 px)
+2 PALE BLEACHED hue gap   7 deg, ground light 159 (113..172), men px lost in it 15% (6085 stage 1 px)
+3 LAVENDER DUST hue gap 123 deg, ground light 93 (86..106), men px lost in it 0% (118326 stage 1 px)

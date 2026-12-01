@@ -1,0 +1,25 @@
+clean plate on the stage's colours: 90% by the table, the rest to the nearest
+eclipse disc centre (839, 41), radius 27.2
+clouds: 66 pieces, 25759 px
+glows: corona 3615 px, citadel fire 523 px
+watcher 0: 2298 px, 99 eye px, 65 px tall
+watcher 1: 1638 px, 125 eye px, 55 px tall
+watcher 2: 1262 px, 10 eye px, 44 px tall
+watcher 3: 2052 px, 29 eye px, 51 px tall
+near corners: 58152 px
+loop palmL: 4364 moving px of 22184 in the box
+loop palmR: 1673 moving px of 19176 in the box
+loop hangL: 8381 moving px of 21320 in the box
+loop hangR: 4895 moving px of 13320 in the box
+loop nearL: 2751 moving px of 15088 in the box
+loop nearR: 7512 moving px of 18368 in the box
+preview 288 frames (24 s) at 12 fps
+pixels that move: 8.3% of the stage (stage 1's loop: about 5%)
+  sky y<160: 27.8%
+  forest y 160..366: 6.4%
+  floor y>=366: 1.5%
+changes a second, worst pixel outside the glows: 4.0 (stage 1's limit 4); 0 px over 4
+changed px a frame: min 1563, median 6799, max 17301
+join: frame 288 differs from frame 0 at 35244 px (35244 in the sky, where the clouds drift on)
+gif: stage2-loop.gif (2586 KB)
+gif: forest-2x.gif (673 KB)

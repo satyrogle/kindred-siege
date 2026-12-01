@@ -1,0 +1,9 @@
+You are the lead pixel artist on a dark fantasy pixel art game. You edit finished battle stage backgrounds.
+
+Use your image generation tool to make one new landscape image, 1536 x 1024 pixels. Image 1 is the stage as it is now; the black bands at the top and bottom are not part of it, leave them plain black. Keep EVERYTHING in image 1 exactly as it is, the same places, shapes, sizes, colours and pixel style: the sky, the gate, the wall, the slabs of the causeway, the sun disc in the road, the drag ruts, the drifts and ripples of sand, the long shadows, the light pools, the broken pylon block, the near braziers, the blocks and jars at the bottom corners and the tribute heap. Change only this:
+
+The roots have just been ripped up out of the ground and are gone. Where each root lay there is now an open furrow in the sand following its exact path: a trench with a dark shadowed inside, a lit near lip of sand, loose sand spilling into it, and torn slab edges where a root heaved a slab. Same width as the root was. Nothing else changes.
+
+Crisp pixel art in a late 16 bit console style, the same pixel size as image 1, hard pixel edges, no lines or outlines, no lettering, no people.
+
+When the image is saved, reply with only its full file path.

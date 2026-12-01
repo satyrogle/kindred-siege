@@ -1,0 +1,201 @@
+{
+ "stage": "Bloodridge stage 2, the desert forest",
+ "size": [
+  1376,
+  768
+ ],
+ "fps": 12,
+ "loop_frames": 96,
+ "order_back_to_front": [
+  "back_still",
+  "glows",
+  "clouds",
+  "watchers",
+  "loops",
+  "near_corners"
+ ],
+ "layers": {
+  "back_still": {
+   "file": "back_still.png",
+   "note": "everything that never moves: clouds, watchers and near corners lifted off (the clean plate under them), the space behind every loop filled"
+  },
+  "near_corners": {
+   "file": "near_corners.png",
+   "note": "drawn over the fighters' floor at the bottom left and right; still, their crowns sway in loops nearL and nearR"
+  },
+  "clouds": {
+   "file": "clouds.png",
+   "mask": "clouds_show_mask.png",
+   "px_per_frame": [
+    0.16666666666666666,
+    0.08333333333333333
+   ],
+   "split_row": 60,
+   "direction": "right",
+   "wrap": 1376,
+   "note": "each cloud piece scrolls right at the first speed if its mean row is above split_row, else the second, wrapping at the stage width; a cloud pixel is drawn only where the mask is white"
+  },
+  "watcher0": {
+   "file": "watchers/watcher0.png",
+   "eyes_shut": "watchers/watcher0_eyes_shut.png",
+   "top_left": [
+    100,
+    317
+   ],
+   "blink_frame": 11,
+   "blink_frames": 2,
+   "duck": {
+    "down_px_per_frame": 6,
+    "hidden_frames": 30,
+    "up_px_per_frame": 3,
+    "clip_below_row": 338,
+    "note": "slide the sprite down, never drawing below clip_below_row, eyes shut while down; the preview ducks watcher 1 at frame 40 and watcher 2 at frame 196; in the game pick a watcher at random every 6 to 12 s"
+   }
+  },
+  "watcher1": {
+   "file": "watchers/watcher1.png",
+   "eyes_shut": "watchers/watcher1_eyes_shut.png",
+   "top_left": [
+    400,
+    327
+   ],
+   "blink_frame": 40,
+   "blink_frames": 2,
+   "duck": {
+    "down_px_per_frame": 6,
+    "hidden_frames": 30,
+    "up_px_per_frame": 3,
+    "clip_below_row": 348,
+    "note": "slide the sprite down, never drawing below clip_below_row, eyes shut while down; the preview ducks watcher 1 at frame 40 and watcher 2 at frame 196; in the game pick a watcher at random every 6 to 12 s"
+   }
+  },
+  "watcher2": {
+   "file": "watchers/watcher2.png",
+   "eyes_shut": "watchers/watcher2_eyes_shut.png",
+   "top_left": [
+    1006,
+    327
+   ],
+   "blink_frame": 69,
+   "blink_frames": 2,
+   "duck": {
+    "down_px_per_frame": 6,
+    "hidden_frames": 30,
+    "up_px_per_frame": 3,
+    "clip_below_row": 348,
+    "note": "slide the sprite down, never drawing below clip_below_row, eyes shut while down; the preview ducks watcher 1 at frame 40 and watcher 2 at frame 196; in the game pick a watcher at random every 6 to 12 s"
+   }
+  },
+  "watcher3": {
+   "file": "watchers/watcher3.png",
+   "eyes_shut": "watchers/watcher3_eyes_shut.png",
+   "top_left": [
+    1253,
+    324
+   ],
+   "blink_frame": 27,
+   "blink_frames": 2,
+   "duck": {
+    "down_px_per_frame": 6,
+    "hidden_frames": 30,
+    "up_px_per_frame": 3,
+    "clip_below_row": 345,
+    "note": "slide the sprite down, never drawing below clip_below_row, eyes shut while down; the preview ducks watcher 1 at frame 40 and watcher 2 at frame 196; in the game pick a watcher at random every 6 to 12 s"
+   }
+  },
+  "palmL": {
+   "file": "loops/palmL.png",
+   "top_left": [
+    196,
+    186
+   ],
+   "frame": [
+    188,
+    118
+   ],
+   "frames": 8,
+   "hold": 3,
+   "offset_frames": 0,
+   "mode": "loop"
+  },
+  "palmR": {
+   "file": "loops/palmR.png",
+   "top_left": [
+    776,
+    206
+   ],
+   "frame": [
+    188,
+    102
+   ],
+   "frames": 8,
+   "hold": 3,
+   "offset_frames": 5,
+   "mode": "loop"
+  },
+  "hangL": {
+   "file": "loops/hangL.png",
+   "top_left": [
+    126,
+    92
+   ],
+   "frame": [
+    164,
+    130
+   ],
+   "frames": 8,
+   "hold": 3,
+   "offset_frames": 10,
+   "mode": "loop"
+  },
+  "hangR": {
+   "file": "loops/hangR.png",
+   "top_left": [
+    986,
+    172
+   ],
+   "frame": [
+    180,
+    74
+   ],
+   "frames": 8,
+   "hold": 3,
+   "offset_frames": 15,
+   "mode": "loop"
+  },
+  "nearL": {
+   "file": "loops/nearL.png",
+   "top_left": [
+    0,
+    392
+   ],
+   "frame": [
+    92,
+    164
+   ],
+   "frames": 8,
+   "hold": 3,
+   "offset_frames": 20,
+   "mode": "loop"
+  },
+  "nearR": {
+   "file": "loops/nearR.png",
+   "top_left": [
+    1264,
+    398
+   ],
+   "frame": [
+    112,
+    164
+   ],
+   "frames": 8,
+   "hold": 3,
+   "offset_frames": 25,
+   "mode": "loop"
+  },
+  "glows": {
+   "file": "glows.npz",
+   "note": "Living Worlds colour cycling as Glow.apply: light pattern [0,1/3,2/3,1,2/3,1/3] shifts one band every `every` frames (offset `off`); pixel = round(c + (top - c) * amount * pattern[(band - shift) % 6])"
+  }
+ }
+}

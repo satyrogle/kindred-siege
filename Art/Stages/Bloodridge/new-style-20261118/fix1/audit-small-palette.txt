@@ -1,0 +1,17 @@
+seam tiles r0 c0|c1   in sky: jump across 16.5 -> 8.2 (1794 px filtered)
+seam tiles r0 c1|c2   in sky: jump across 18.0 -> 9.5 (1730 px filtered)
+seam tiles r1 c0|c1   in sky: jump across 7.4 -> 1.0 (56 px filtered)
+seam tiles r1 c1|c2   in sky: jump across nan -> nan (0 px filtered)
+seam rows             in floor: jump across 40.3 -> 7.5 (8690 px filtered)
+far land: 2325 lone pixels given their neighbours' colour (2 passes)
+colours in the still: 238
+pixels that move: 2.5% of the stage (Living Worlds' Mirror Pond: 4.9%)
+  sky band y<110: 12.6%
+  gate: 4.8%
+  floor y>330: 0.1%
+changes a second, worst pixel outside the fires: 2.5 (limit 4); inside the fires: 6.0
+pixels outside the fires over 4 a second: 0
+changed px a frame: min 231, median 1197, max 9051 (round 1: 744, 2218, 8227)
+loop join: frame 96 equals frame 0: True
+colours across the loop: 255 (still 238)
+mp4: C:\Users\jacob\AppData\Local\Temp\claude\568d232d187621f3\85587991-1dfc-4803-9689-e73f8dfab691\scratchpad\bloodridge\cycle2\stage1-loop.mp4 (1648 KB)

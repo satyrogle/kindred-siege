@@ -1,0 +1,4 @@
+hands: 17 (9 round their 3 men caught, 8 scattered); 3 hand designs; puff 12 frames; motes 12 frames
+frames: 109 (9.1 s); the relic and the violet are a stand in for the Spells chat's relic
+mp4: C:\Users\jacob\AppData\Local\Temp\claude\568d232d187621f3\85587991-1dfc-4803-9689-e73f8dfab691\scratchpad\bloodridge\hands\attack\attack.mp4 (5392 KB)
+look frames: [17, 21, 23, 28, 50, 90]

@@ -1,0 +1,4 @@
+props: 115873 px now (was 118654); 2781 px of old sand taken back out
+roots: 28 pieces, 187085 px (31% of the floor); 90% of the dark bark falls inside
+fighters (feet y, height px, centre x): [(420, 91, 420), (420, 92, 1020), (420, 124, 599), (420, 126, 839), (560, 102, 599), (560, 111, 839), (620, 126, 1159), (640, 191, 249), (700, 92, 421), (700, 94, 1020), (700, 111, 600), (700, 111, 840)]
+floor palette (16, median cut): #DF9A6B #CD8763 #BC7A61 #B67B6A #AA7A6E #B77762 #AF6F5D #9D6D66 #9F6357 #875C5C #87514D #7E4F51 #724951 #663F42 #502F35 #2B1A20

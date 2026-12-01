@@ -1,0 +1,184 @@
+{
+ "stage": "Bloodridge stage 1, the Tribute Gate",
+ "fps": 12,
+ "size": [
+  1376,
+  768
+ ],
+ "note": "Gags on the fight floor. Every trigger and number is Claude's starting value, Jacob's to change.",
+ "scarab": {
+  "roll": {
+   "file": "scarab_roll.png",
+   "frame": [
+    32,
+    24
+   ],
+   "frames": 8
+  },
+  "walk": {
+   "file": "scarab_walk.png",
+   "frame": [
+    32,
+    24
+   ],
+   "frames": 8
+  },
+  "dead": {
+   "file": "scarab_dead.png",
+   "frame": [
+    32,
+    24
+   ],
+   "frames": 9
+  },
+  "ball": {
+   "file": "ball.png",
+   "frame": [
+    12,
+    12
+   ],
+   "frames": 1
+  },
+  "ground_y": 732,
+  "sprite_top_y": 709,
+  "start_x": 96,
+  "grab_x": 260,
+  "home_x": 86,
+  "hidden_behind": "the stone block at the bottom left; draw the block over the scarab",
+  "script": "roll out (roll loop, 2 game frames a pose, about 1.4 px a frame), the hand steals the ball, stand 2 s, play dead (dead 1..8, then frames 7 and 8 swapping every 3 frames for 3 s, then back 8..1), stand 1 s, walk home with no ball (walk loop, 1 frame a pose, about 2.4 px a frame), wait, repeat with a new ball",
+  "in_game_trigger": "it also plays dead (no hand) when a blow lands within 40 px of it"
+ },
+ "hand": {
+  "frames": "C:\\Users\\jacob\\AppData\\Local\\Temp\\claude\\568d232d187621f3\\85587991-1dfc-4803-9689-e73f8dfab691\\scratchpad\\bloodridge\\hands_orig\\h0",
+  "x": 275,
+  "y": 703,
+  "clip_y": 733,
+  "script": "rises in 4 frames clipped at the ground, grabs (frames 1..8, 2 game frames each), takes the ball onto its fingertips, sinks in 8 frames with it",
+  "note": "the locked hand art without the relic's violet rim, so it never reads as the relic's attack"
+ },
+ "vulture": {
+  "idle": {
+   "file": "vulture_idle.png",
+   "frame": [
+    48,
+    48
+   ],
+   "frames": 8
+  },
+  "lean": {
+   "file": "vulture_lean.png",
+   "frame": [
+    48,
+    48
+   ],
+   "frames": 9
+  },
+  "x": 127,
+  "y": 293,
+  "draw": "behind the fighters",
+  "script": "idle loop at 3 game frames a pose; lean 0..8 at 2 each, hold, back 8..0",
+  "in_game_trigger": "leans in while any fighter is under 25% health",
+  "flap": {
+   "file": "vulture_flap.png",
+   "frame": [
+    48,
+    48
+   ],
+   "frames": 9
+  },
+  "ground": {
+   "x": 190,
+   "y": 352,
+   "note": "beside the body in the game; here the sand right of the rock"
+  },
+  "script2": "on a death: flap frames 1..8 at 2 game frames each while hopping in an arc 16 px high to the body, lean as before, and when a fighter comes within 50 px flap back the same way to the rock"
+ },
+ "flies": {
+  "draw": "1 dark pixel each, a light wing pixel above it every other frame",
+  "orbits": [
+   {
+    "centre": [
+     1300,
+     652
+    ],
+    "rx": 12,
+    "ry": 5,
+    "period": 24
+   },
+   {
+    "centre": [
+     1300,
+     650
+    ],
+    "rx": 8,
+    "ry": 4,
+    "period": 32
+   },
+   {
+    "centre": [
+     1302,
+     655
+    ],
+    "rx": 14,
+    "ry": 6,
+    "period": 36
+   },
+   {
+    "centre": [
+     1338,
+     682
+    ],
+    "rx": 9,
+    "ry": 4,
+    "period": 48
+   },
+   {
+    "centre": [
+     1336,
+     684
+    ],
+    "rx": 12,
+    "ry": 5,
+    "period": 32
+   }
+  ],
+  "scatter": "36 px out in 5 frames, back over 31",
+  "in_game_trigger": "scatter when any fighter comes within 60 px of the jars"
+ },
+ "dead_peek": {
+  "lid": [
+   [
+    1211,
+    555
+   ],
+   [
+    1296,
+    555
+   ],
+   [
+    1333,
+    583
+   ],
+   [
+    1246,
+    583
+   ]
+  ],
+  "eyes": "two ember pixel pairs in the gap, 7 px apart, 1 px under the lid's front",
+  "script": "lid lifts 1 px a frame to 3 px, the gap under it dark, its front edge darkened; eyes look toward the nearest fight, blink once at 62%, the lid drops in 2 frames",
+  "in_game_trigger": "peeks when a fighter falls within 120 px of the lid, 3 s"
+ },
+ "flyer": {
+  "fly": {
+   "file": "flyer_fly.png",
+   "frame": [
+    24,
+    24
+   ],
+   "frames": 4
+  },
+  "faces": "left; mirror it to fly right",
+  "script": "buzz loop 1 game frame a pose; curves in and hits a shield; tumbles in 90 degree turns for 10 frames; on its back (the fly frames upside down) jittering 1 px for 2.5 s; rights itself and wobbles off the screen",
+  "in_game_trigger": "once a fight or so, at a Warden whose shield is up"
+ }
+}

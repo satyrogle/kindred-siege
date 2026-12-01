@@ -1,0 +1,5 @@
+their men caught: 3 (feet [(843, 700), (1027, 700), (842, 560)])
+dead loop: 8 frames 94x83, hold 2; sand burst: 12 frames
+frames: 110 (9.2 s); the relic and its violet zone are a stand in for the Spells chat's relic
+mp4: C:\Users\jacob\AppData\Local\Temp\claude\568d232d187621f3\85587991-1dfc-4803-9689-e73f8dfab691\scratchpad\bloodridge\graves\attack\attack.mp4 (5559 KB)
+look frames: [15, 19, 23, 26, 50, 91]

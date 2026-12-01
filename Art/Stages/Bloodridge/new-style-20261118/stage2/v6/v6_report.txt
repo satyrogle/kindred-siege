@@ -1,0 +1,5 @@
+red or rose ground px recoloured: 22109 (4.2% of the walk area's ground)
+painting  walk spread 5.1, road 4.5 | hue gap 108, ground 113 (106..124), men lost 0%
+v6 raw    walk spread 4.8, road 4.4 | hue gap 106, ground 111 (98..121), men lost 0%
+v6        walk spread 4.8, road 4.4 | hue gap 111, ground 111 (98..121), men lost 0%
+colours in v6: 266

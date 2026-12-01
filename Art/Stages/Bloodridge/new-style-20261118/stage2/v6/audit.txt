@@ -1,0 +1,12 @@
+t  2.0 s: stage 1 31 blobs contrast  40 busy 13.0 | stage 2 27 blobs contrast  41 busy  6.0
+t  5.0 s: stage 1 33 blobs contrast  36 busy 13.0 | stage 2 29 blobs contrast  43 busy  6.6
+t  8.0 s: stage 1 27 blobs contrast  35 busy 13.5 | stage 2 28 blobs contrast  45 busy  7.7
+t 11.0 s: stage 1 25 blobs contrast  37 busy 12.8 | stage 2 23 blobs contrast  41 busy  4.6
+t 14.0 s: stage 1 23 blobs contrast  39 busy 12.6 | stage 2 23 blobs contrast  44 busy  5.3
+t 18.0 s: stage 1 17 blobs contrast  44 busy 13.7 | stage 2 14 blobs contrast  42 busy  4.9
+t 22.0 s: stage 1 15 blobs contrast  40 busy 13.5 | stage 2 12 blobs contrast  51 busy  4.0
+t 26.0 s: stage 1 13 blobs contrast  45 busy 14.3 | stage 2 12 blobs contrast  55 busy  3.6
+t 30.0 s: stage 1  7 blobs contrast  47 busy 13.9 | stage 2  6 blobs contrast  51 busy  4.6
+all: stage 1 contrast mean 39, under 20: 33 of 191; busy 13.2
+all: stage 2 contrast mean 44, under 20: 9 of 174; busy 5.7
+stage 2 weakest: x 866 feet 887 (3), x 841 feet 604 (3), x 862 feet 595 (3), x 878 feet 585 (7), x 1116 feet 977 (10), x 933 feet 585 (11), x 1136 feet 627 (14), x 1221 feet 1001 (17), x 776 feet 1070 (19)
