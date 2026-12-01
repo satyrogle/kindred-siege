@@ -89,7 +89,7 @@ namespace KindredSiege.Sim.Learning
         // Records of the run part. Everything else belongs to the camp.
         private static readonly string[] RunRecords =
         {
-            "joined", "fighter", "assist", "gear", "piece", "spoils", "grudge", "run", "road", "feat", "offer", "fight", "proof", "squad", "order",
+            "joined", "fighter", "assist", "gear", "piece", "spoils", "grudge", "run", "road", "feat", "offer", "fight", "proof", "squad", "order", "portal",
             "bounty", "beaten", "promoted", "favour", "favouroffer", "routepick", "beast", "lives", "bond", "streak", "clearroad",
             "roadpals", "palroad", "talent", "route", "pair", "rank", "slot2", "habitup", "whisperpick", "feed", "hedge", "duo", "vow", "duolevel",
             "beastroll"
@@ -247,7 +247,9 @@ namespace KindredSiege.Sim.Learning
                 {
                     // An order given while paused carries a fifth field (18 Oct 2026): its Hold can never parry, so the
                     // replay has to give it paused too. An older save never has it.
-                    if (orders[i].Arg0 == HeavyRules.PausedOrderArg)
+                    if (orders[i].Kind == PortalRules.CommandKind)
+                        Line(b, "portal", L(orders[i].Tick), N(orders[i].Arg0));
+                    else if (orders[i].Arg0 == HeavyRules.PausedOrderArg)
                         Line(b, "order", L(orders[i].Tick), orders[i].TextArg, orders[i].TargetId, PausedOrder);
                     else Line(b, "order", L(orders[i].Tick), orders[i].TextArg, orders[i].TargetId);
                 }
@@ -890,6 +892,13 @@ namespace KindredSiege.Sim.Learning
                         if (!fightSeen || proof != null || f.Length != 4) return Fail(where + "bad fight proof.", out failure);
                         proof = f;
                         break;
+                    case "portal":
+                        if (!fightSeen || f.Length != 3 || !TryLong(f[1], out long portalTick) ||
+                            portalTick < 0 || portalTick > fightTick || !TryInt(f[2], out int relicTier) ||
+                            relicTier < PortalRules.MinTier || relicTier > PortalRules.MaxTier)
+                            return Fail(where + "bad portal press.", out failure);
+                        orders.Add(new SavedOrder(portalTick, default, string.Empty, true, relicTier));
+                        break;
                     case "order":
                         if (!fightSeen || (f.Length != 4 && !(f.Length == 5 && f[4] == PausedOrder)) ||
                             !TryLong(f[1], out long orderTick) || orderTick < 0 || orderTick > fightTick ||
@@ -993,7 +1002,10 @@ namespace KindredSiege.Sim.Learning
             {
                 while (next < orders.Count && orders[next].Tick == fight.Sim.CurrentTick)
                 {
-                    if (!fight.TryOrder(orders[next].Directive, orders[next].Target, orders[next].Live, out _)) return false;
+                    SavedOrder press = orders[next];
+                    bool accepted = press.PortalTier > 0 ? fight.TryPortal(press.PortalTier, out _)
+                        : fight.TryOrder(press.Directive, press.Target, press.Live, out _);
+                    if (!accepted) return false;
                     next++;
                 }
                 if (fight.Sim.CurrentTick >= tick || fight.Over) break;
@@ -1008,12 +1020,15 @@ namespace KindredSiege.Sim.Learning
 
         private readonly struct SavedOrder
         {
-            public SavedOrder(long tick, Directive directive, string target, bool live)
+            public int PortalTier { get; }
+
+            public SavedOrder(long tick, Directive directive, string target, bool live, int portalTier = 0)
             {
                 Tick = tick;
                 Directive = directive;
                 Target = target;
                 Live = live;
+                PortalTier = portalTier;
             }
 
             public long Tick { get; }

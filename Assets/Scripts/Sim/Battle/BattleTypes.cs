@@ -1171,7 +1171,15 @@ namespace KindredSiege.Sim.Battle
         /// ally, FallBackDetail when a Fall Back moved him, JoinDetail when he came onto the field.
         Step = 52,
         Pair = 53,
-        PairWindup = 54
+        PairWindup = 54,
+
+        /// Rift, Portal Smack (DESIGN_LOCKS "Portal Smack, button 2", 20 Nov 2026; BattleSimulation.Portal.cs): actor side the side
+        /// whose relic it is, actor id empty. Detail PortalRules.OpenDetail: the rift tore open and its reel turns (amount the
+        /// relic's tier). A thing's name (PortalRules.Name), no target: it came through (amount 2 when an exact stop doubled it,
+        /// else 1), and what it does follows as Mark, Hit and Heal events, each named for its piece (PortalRules.Name). "Short
+        /// Fuse": target the man who blew (amount how many of his own it caught). "Ninth": target the man who got back up (amount
+        /// the health he has).
+        Rift = 55
     }
 
     /// Why a fighter may not strike an enemy right now (BattleSimulation.CanStrike, 11 Oct 2026).

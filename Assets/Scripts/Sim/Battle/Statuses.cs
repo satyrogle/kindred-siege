@@ -40,7 +40,27 @@ namespace KindredSiege.Sim.Battle
         /// The Shade's other routes (campaign rules 28; BattleSimulation.Shade.cs): Rupture's Crack thins his armour, and
         /// Breach's Gap stops him covering anyone.
         Crack,
-        NoCover
+        NoCover,
+
+        /// Portal Smack, the leader's relic (DESIGN_LOCKS "Portal Smack, button 2", 20 Nov 2026; BattleSimulation.Portal.cs). On
+        /// their men: Old Grace's Grace and the Hex it lays (the class mark, first built here), Something Large's Quake, and the
+        /// Four Blessings: Penance, Claimed, Fuse and Collar. On ours: Home Air, the Archduke's Fur, Care Package's Kit and
+        /// Ninth's spare life. A pulse's size is its share of health a second; a fuse's, its blast's. Swarm was Pest Control's
+        /// until its drones took over on 23 Nov, and Weather Old Flame's until its swings took over on 24 Nov; nothing lays
+        /// them now, and they keep their rows so no kind moves.
+        Swarm,
+        Grace,
+        Hex,
+        Weather,
+        Quake,
+        Penance,
+        Claimed,
+        Fuse,
+        Collar,
+        HomeAir,
+        Fur,
+        Kit,
+        SpareLife
     }
 
     /// How a new one lands on a status already on: its clock starts again from the new length, or keeps the longer.
@@ -97,11 +117,27 @@ namespace KindredSiege.Sim.Battle
             new StatusRule(StatusKind.Shield, 1, ShieldMaxSize, 0, StatusClock.Reset),
             new StatusRule(StatusKind.Backstab, 1, 0, 0, StatusClock.Reset),
             new StatusRule(StatusKind.Crack, 1, 0, 0, StatusClock.Reset),
-            new StatusRule(StatusKind.NoCover, 1, 0, 0, StatusClock.Reset)
+            new StatusRule(StatusKind.NoCover, 1, 0, 0, StatusClock.Reset),
+            new StatusRule(StatusKind.Swarm, 1, RiftMaxSize, SimClock.TicksPerSecond, StatusClock.Reset),
+            new StatusRule(StatusKind.Grace, 1, RiftMaxSize, SimClock.TicksPerSecond, StatusClock.Reset),
+            new StatusRule(StatusKind.Hex, 1, 0, 0, StatusClock.Reset),
+            new StatusRule(StatusKind.Weather, 1, RiftMaxSize, SimClock.TicksPerSecond, StatusClock.Reset),
+            new StatusRule(StatusKind.Quake, 1, RiftMaxSize, SimClock.TicksPerSecond, StatusClock.Reset),
+            new StatusRule(StatusKind.Penance, 1, 0, 0, StatusClock.Reset),
+            new StatusRule(StatusKind.Claimed, 1, 0, 0, StatusClock.Reset),
+            new StatusRule(StatusKind.Fuse, 1, RiftMaxSize, 0, StatusClock.Reset),
+            new StatusRule(StatusKind.Collar, 1, 0, 0, StatusClock.Reset),
+            new StatusRule(StatusKind.HomeAir, 1, RiftMaxSize, SimClock.TicksPerSecond, StatusClock.Reset),
+            new StatusRule(StatusKind.Fur, 1, RiftMaxSize, SimClock.TicksPerSecond, StatusClock.Reset),
+            new StatusRule(StatusKind.Kit, 1, RiftMaxSize, SimClock.TicksPerSecond, StatusClock.Reset),
+            new StatusRule(StatusKind.SpareLife, 1, 0, 0, StatusClock.Reset)
         };
 
         /// The most hit points one shield can soak.
         public const int ShieldMaxSize = 1000000;
+
+        /// The biggest share of health a rift status carries, in percent.
+        public const int RiftMaxSize = 100;
 
         public static int Count => Rows.Length;
 

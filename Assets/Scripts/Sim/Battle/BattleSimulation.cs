@@ -742,6 +742,7 @@ namespace KindredSiege.Sim.Battle
             if (_beastRaidOn && Frozen(unit)) return true;
             if (_heavyOn && !completingHeavy && IsSwingingHeavy(unit)) return true;
             if (_kitsOn && KitBusy(unit)) return true;
+            if (PortalOn && FetchingCapsule(unit)) return true;
             return _parryOn && Braced(unit);
         }
 
@@ -799,6 +800,7 @@ namespace KindredSiege.Sim.Battle
                     if (_heavyOn && IsSwingingHeavy(unit)) continue; // winding up a heavy swing, nothing else
                     if (_chiefOn && unit.Yielded) continue; // a chief who yielded does nothing more (BattleSimulation.Chief.cs)
                     if (_kitsOn && KitBusy(unit)) continue; // stunned, or busy with a move of his kit (BattleSimulation.Kit.cs)
+                    if (PortalOn && PortalHolds(unit)) continue; // stunned by the rift where no kit holds him, or away for his Care Package capsule (BattleSimulation.Portal.cs)
                     if (_classOn && !SpellClock(unit)) continue; // held by a snare, or aiming (BattleSimulation.Class.cs)
                     if (_parryOn && Braced(unit)) continue; // a Thick Hide hunter you focus braces and cannot swing (BattleSimulation.Band.cs)
                     if (_kitsTwoOn && _sides[unit.Side].OverclockTicks > 0) unit.Cooldown--; // her Overclock: twice as fast
@@ -838,6 +840,8 @@ namespace KindredSiege.Sim.Battle
 
                 // The new tribes (BattleSimulation.Tribes.cs, 18 Oct 2026): wounds that bleed, and the water rising.
                 if (_bleedOn && !Stopped) TickBleeding();
+                // What came through the rift acts, and the reels turn (BattleSimulation.Portal.cs).
+                if (PortalOn && !Stopped) TickPortal();
                 if (_floodOn && _nerveOn && !Stopped) TickFlood();
                 // A chief who yielded at a quarter health costs his side heart (BattleSimulation.Chief.cs); the chief kits'
                 // kneel replaces that yield.
@@ -944,6 +948,8 @@ namespace KindredSiege.Sim.Battle
                 failure = "Command is null.";
                 return false;
             }
+            // Portal Smack, the leader's relic, is its own press (BattleSimulation.Portal.cs).
+            if (string.Equals(command.Kind, PortalRules.CommandKind, StringComparison.Ordinal)) return TryPortal(command, out failure);
             if (!string.Equals(command.Kind, Directives.CommandKind, StringComparison.Ordinal))
             {
                 failure = "Unknown command kind " + command.Kind + ".";
@@ -1093,6 +1099,8 @@ namespace KindredSiege.Sim.Battle
                 // Written only under rules 44, so every older fight keeps its checksum.
                 if (_gridOn) AppendGrid(b);
                 if (_pairsOn) AppendExchanges(b);
+                // Written only once a rift has opened, so every older fight keeps its checksum (BattleSimulation.Portal.cs).
+                if (PortalOn) AppendPortal(b);
                 for (int s = 0; s < 2; s++)
                 {
                     SideState state = _sides[s];
@@ -1993,6 +2001,12 @@ namespace KindredSiege.Sim.Battle
 
         private void Act(BattleUnit unit)
         {
+            // Conversion: a collared man swings at his own side instead (BattleSimulation.Portal.cs).
+            if (PortalOn && Collared(unit))
+            {
+                TurnOnOwn(unit);
+                return;
+            }
             // From rules 44 a fighter whose class shape reaches nobody steps one panel instead (BattleSimulation.Grid.cs).
             if (_gridOn && (!_pairsOn || ExchangeOf(unit) == null) && GridStepInstead(unit)) return;
             // With class spells each class casts its own spell (BattleSimulation.Class.cs).
@@ -2638,6 +2652,8 @@ namespace KindredSiege.Sim.Battle
         // A hit lands, from ApplyDamage or the damage layers' ApplyHit: the health it takes, a kill, and all a landed hit sets off.
         private void Land(BattleUnit source, int sourceSide, BattleUnit victim, int amount, string detail)
         {
+            // Claimed: the blow that finds a claimed man takes him (BattleSimulation.Portal.cs).
+            if (PortalOn) amount = Claim(source, sourceSide, victim, amount, detail);
             int hpLost = Math.Min(amount, victim.Hp);
             victim.Hp -= amount;
             Emit(new BattleEvent(_tick, BattleEventKind.Hit, sourceSide,
@@ -2653,6 +2669,8 @@ namespace KindredSiege.Sim.Battle
                 Hurt(victim, hpLost, source, sourceSide, detail);
                 if (victim.Hp <= 0) Evac(victim, source, sourceSide, detail);
             }
+            // Ninth: the lean cat stands a man of ours back up (BattleSimulation.Portal.cs).
+            if (PortalOn && victim.Hp <= 0) SpareLife(victim);
             bool killed = false;
             if (victim.Hp <= 0)
             {
@@ -2754,13 +2772,15 @@ namespace KindredSiege.Sim.Battle
 
             // Her tricks under the duos: Marked Tricks and Shadow Star (rules 30, BattleSimulation.Duos.cs).
             if (_duosOn && !_finished) DuoLanded(sourceSide, victim, detail);
+            // Penance: a hooked man's own blow cuts him (BattleSimulation.Portal.cs).
+            if (PortalOn && !_finished) Penance(source, sourceSide, hpLost, detail);
         }
 
         // Damage that is no blow: a wound bleeding, and the Stoneveil chief's Leeches drinking or Transfusion drawing.
         private static bool NoBlow(string detail)
         {
             return detail == BleedRules.Detail || detail == ChiefKits.LeechDetail || detail == ChiefKits.TransfusionDetail ||
-                detail == BurnRules.Detail;
+                detail == BurnRules.Detail || PortalRules.NoBlow(detail);
         }
 
         /// True while this side's Focus Fire is on this unit.

@@ -12,7 +12,10 @@ namespace KindredSiege.Sim
         Lessons = 3,
         Events = 4,
         Rewards = 5,
-        Mutations = 6
+        Mutations = 6,
+
+        /// Portal Smack's reel (Battle/BattleSimulation.Portal.cs).
+        Rift = 7
     }
 
     /// PCG32. Integer only. Same seed, same sequence, everywhere.

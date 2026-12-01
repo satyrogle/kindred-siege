@@ -298,6 +298,11 @@ namespace KindredSiege.Sim.Learning
             return unitId != null && _names.TryGetValue(unitId, out string name) ? name : string.Empty;
         }
 
+        public bool TryPortal(int tier, out string failure)
+        {
+            return Session.TryIssue(PortalRules.CommandKind, "0", string.Empty, tier, 0, string.Empty, out failure);
+        }
+
         public bool TryOrder(Directive directive, string targetId, out string failure)
         {
             return TryOrder(directive, targetId, true, out failure);
