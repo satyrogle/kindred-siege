@@ -182,7 +182,7 @@ namespace KindredSiege.Slice
             var heading=_logoFont.Render(title.ToUpperInvariant(),PxBone,PxGold,1,true);_screenTextures.Add(heading);
             PxImage(_modal,"Title",heading,14,4);
             PxPanel(16,44,688,348,PxTextLines(content),_modal);
-            PxButton("modal-close","CLOSE",264,398,192,28,CloseModal,_modal);
+            PxButton("modal-close","CLOSE",264,398,192,28,DismissModal,_modal);
             SelectControl("modal-close");
         }
         void CloseModal()

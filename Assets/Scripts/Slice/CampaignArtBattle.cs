@@ -97,6 +97,7 @@ namespace KindredSiege.Slice
             }
             if(_sharkMaterial!=null){Destroy(_sharkMaterial);_sharkMaterial=null;}
             foreach(var f in _figures)if(f.hitMaterial!=null)Destroy(f.hitMaterial);
+            ClearPortal();
             _figures.Clear();_numbers.Clear();
             _pitSparks.Clear();
             ClearFocusFeedback();
@@ -375,12 +376,13 @@ namespace KindredSiege.Slice
                 int n=i;int x=16+i*138;
                 var plate=PxButton("order-"+i,"",x,CleanCombatHud?408:418,134,CleanCombatHud?42:32,()=>Order(Orders[n]));
                 var orderIcon=PxImage(plate.transform,"Icon",_kitIcons[OrderIcons[i]],2,CleanCombatHud?4:0);
+                if(i==1&&PortalControl)orderIcon.gameObject.SetActive(false);
                 if(i==4)_chiefOrderIcon=orderIcon;
                 _orderCost[i]=PxLabel(plate.transform,32,CleanCombatHud?30:20,2);
                 _orderTitle[i]=PxLabel(plate.transform,38,CleanCombatHud?8:6,0);
                 _orderEffect[i]=PxLabel(plate.transform,38,CleanCombatHud?22:15,0);
                 Directive d=Orders[i];
-                OnHover(plate.gameObject,()=>CombatOrderHint(d));
+                OnHover(plate.gameObject,()=>d==Directive.FallBack&&PortalControl?"Open the relic. Tier 2 or 3 can stop the reel with a second press.":CombatOrderHint(d));
             }
             _resultButton=PxButton("see-result","SEE RESULT",260,StageY+StageH/2-14,200,28,ShowResult);
             _resultButton.gameObject.SetActive(false);
@@ -653,6 +655,7 @@ namespace KindredSiege.Slice
             if(!StageHolding||IsSharkStageBeat())DrawShark(sim);
             DrawCashWords();DrawTableWords();DrawReviewFx();OrderClassMoves();DrawBeatWords();DrawPairBlood();
             DrawLane(sim,0);DrawLane(sim,1);
+            DrawPortal(sim);
             if(!StageHolding){DrawBloodridgeWind();DrawRegionalWind();}
             for(int i=_numbers.Count-1;i>=0;i--)
             {
@@ -895,6 +898,19 @@ namespace KindredSiege.Slice
                 }
                 PalOrderPlate(sim,d,verdict,ref title,ref effect,ref cost,ref ok,ref lit);
                 if(d==Directive.Eclipse)MeterSpellPlate(sim,ok,ref effect,ref cost,ref lit);
+                if (i == 1 && PortalControl && !verdict)
+                {
+                    bool spinning = sim.RiftSpinning(0);
+                    int wait = sim.RiftReadyIn(0);
+                    var glimpse = sim.RiftGlimpse(0);
+                    var last = sim.RiftLast(0);
+                    title = "2 PORTAL SMACK";
+                    effect = glimpse.HasValue ? PortalRules.Name(glimpse.Value) : wait > 0 && last.HasValue ? PortalRules.Name(last.Value) : "Open the rift";
+                    cost = spinning ? (_portalTier >= 2 ? "STOP" : "ROLL") : wait > 0 ? Mathf.CeilToInt(wait/(float)SimClock.TicksPerSecond)+"s" : "T"+_portalTier;
+                    ok = !ViewOver && !_pilotOn && (spinning ? _portalTier >= 2 : wait == 0);
+                    lit = spinning;
+                    blocked = "";
+                }
                 if(verdict)
                 {
                     bool spare=d==Directive.Hold,execute=d==Directive.FocusFire;

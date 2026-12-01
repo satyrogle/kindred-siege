@@ -68,8 +68,11 @@ namespace KindredSiege.Slice
             _root=Rect(_canvas.transform,"1440 x 900",0,0,W,H);
             _root.anchorMin=_root.anchorMax=_root.pivot=new Vector2(.5f,.5f); _root.anchoredPosition=Vector2.zero;
             PrepareReviewRoute();
+            if (_roadReview && int.TryParse(Argument("-ksPortalTier"), out int requested))
+                _portalTier = Mathf.Clamp(requested, PortalRules.MinTier, PortalRules.MaxTier);
             InitSound();
-            ShowTitle();
+            if(_campStationsReview && !_auto && FileExists()) ContinueSaved();
+            if(_screen==null) ShowTitle();
             if (_auto) StartCoroutine(Argument("-ksInnerCircleValidate")!=null?ValidateInnerCircle():Validate());
             else if(_manualReviewDir!=null)
             {
@@ -124,6 +127,7 @@ namespace KindredSiege.Slice
             _hover=string.Empty;
             _keyboardHint=string.Empty;
             _campOpen=false;
+            if(page!=_page) { _stationDetail=false; _station=null; _stationEntry=null; }
             ClearBattle(replaySeek);
             if(_screen!=null){_screen.gameObject.SetActive(false);Destroy(_screen.gameObject);}
             if(_modal!=null){Destroy(_modal.gameObject);_modal=null;}
@@ -279,7 +283,7 @@ namespace KindredSiege.Slice
 
         void GoAfter(string tribeId)
         {
-            _campaign.ChooseTribe(_gatesReview ? CampaignTribes.BloodridgeId : tribeId);
+            _campaign.ChooseTribe(tribeId);
             Log("Run " + _campaign.RunsStarted + " leaves camp for " + TribeName(tribeId) + ", materials at camp " + _campaign.Materials);
             Save();
             SetPage(Page.Offers);
@@ -395,6 +399,14 @@ namespace KindredSiege.Slice
                 if(!_fight.TryOrder(directive,target,false,out string why)){_notice=why;PlayCue(Cue.Unavailable);return;}
                 _targeting=false;_notice=string.Empty;
                 DrainEvents();Save();_endAge=2.4f;
+                RefreshFight();
+                return;
+            }
+            if (directive == Directive.FallBack && PortalControl)
+            {
+                if (_pilotOn) return;
+                if (!_fight.TryPortal(_portalTier, out _notice)) PlayCue(Cue.Unavailable);
+                else { _targeting = false; DrainEvents(); Save(background: true); }
                 RefreshFight();
                 return;
             }

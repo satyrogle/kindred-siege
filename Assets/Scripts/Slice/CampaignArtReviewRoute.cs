@@ -8,6 +8,7 @@ namespace KindredSiege.Slice
     public sealed partial class CampaignArtLoop
     {
         bool _gatesReview;
+        bool ForceReviewRoad => _gatesReview && !_campStationsReview;
         bool _raidReview, _sprintReview;
         int _palsReviewCap;
         bool _roadReview, _kitReview, _clearReview, _squadReview, _butcherReview, _layersReview, _themeReview, _palRoadReview, _payoffReview, _dangerReview, _meterReview, _floorReview;
@@ -19,6 +20,7 @@ namespace KindredSiege.Slice
 
         void PrepareReviewRoute()
         {
+            _campStationsReview=Argument("-ksCampStationsReview")!=null;
             _table42Review=Argument("-ksTable42")!=null;
             _palsReviewCap=Argument("-ksRoad46Review")!=null?46:Argument("-ksRoad45Review")!=null?45:Argument("-ksRoad44Review")!=null?44:Argument("-ksRoad43Review")!=null?43:Argument("-ksRoad42Review")!=null?42:Argument("-ksRoad41Review")!=null?41:Argument("-ksRoad40Review")!=null?40:Argument("-ksRoad39Review")!=null?39:Argument("-ksRoad38Review")!=null?38:Argument("-ksRoad37Review")!=null?37:Argument("-ksRoad36Review")!=null?36:Argument("-ksRoad35Review")!=null?35:Argument("-ksRoad30Review")!=null?30:0;
             _sprintReview=_palsReviewCap>0||Argument("-ksRoad26Review")!=null;
@@ -40,7 +42,7 @@ namespace KindredSiege.Slice
                 _roadReview=_gatesReview=true;
                 string roadRoot=Path.Combine(ReviewProfileRoot(road),_palsReviewCap>=38?"road"+_palsReviewCap:_palsReviewCap>=37?"road37":_palsReviewCap>=35?"road35":_palsReviewCap>26?"road30":_sprintReview?"road26":_floorReview?"road23":_meterReview?"road22":_dangerReview?"road21":_payoffReview?"road20":_palRoadReview?"road19":_themeReview?"road18":_layersReview?"road17":_butcherReview?"road15":_squadReview?"road14":_clearReview?"road13":_kitReview?"road12":"road11");
                 Directory.CreateDirectory(roadRoot);_savePath=Path.Combine(roadRoot,"campaign.txt");
-                if(!File.Exists(_savePath))File.WriteAllText(_savePath,CampaignSave.Write(FreshRoadPreview()));
+                if(!File.Exists(_savePath))File.WriteAllText(_savePath,CampaignSave.Write(FreshReviewStart()));
                 return;
             }
             string raid=Argument("-ksRaidReview");
@@ -76,7 +78,7 @@ namespace KindredSiege.Slice
         void NewReviewRoute()
         {
             // Only NEW REVIEW resets this isolated save. Continue preserves commands, rewards and lessons.
-            _campaign = _roadReview?FreshRoadPreview():_raidReview?FreshRaidPreview():CampaignSave.Read(File.ReadAllText(ReviewCampPath));
+            _campaign = _roadReview?FreshReviewStart():_raidReview?FreshRaidPreview():CampaignSave.Read(File.ReadAllText(ReviewCampPath));
             _fight = null; _playback = null;
             _notice = _roadReview?(_palsReviewCap>26?"RULES "+_palsReviewCap+" / ALL FOUR PALS / SEPARATE SAVE":_sprintReview?"RULES 26 / TIGHT PARRY + WHISPERER / SEPARATE SAVE":_floorReview?"RULES 23 / PAL FOUNDATIONS / SEPARATE SAVE":_meterReview?"RULES 22 / PARRY METER / SEPARATE SAVE":_dangerReview?"RULES 21 / SEPARATE SAVE":_payoffReview?"RULES 20 / SEPARATE SAVE":_palRoadReview?"Rules 19 / Pal roads, one reward, ranked combos and bursts / separate save.":_themeReview?"Rules 18 / ranked Butcher combos and mark bursts / separate save.":_layersReview?"Rules 17 / Butcher combos, champion duels and damage layers / separate save.":_butcherReview?"Rules 15 / Butcher combos / separate save.":_squadReview?"Rules 14 / protected leader and visible teamwork / separate save.":_clearReview?"Rules 13 / four steps to the chief / separate save.":_kitReview?"Rules 12 / automatic squad kit / separate save.":"Rules 11 preview / Fall Back spam remains too strong."):_raidReview?"Bloodridge raid preview / separate save.":"Review checkpoint: "+ReviewCheckpoint+". Separate save; normal fight rules.";
             Save(); GoToStage();
@@ -97,6 +99,8 @@ namespace KindredSiege.Slice
             campaign.StartEncounter(0);
             return campaign;
         }
+
+        Campaign FreshReviewStart() => _campStationsReview ? CampaignSave.Read(File.ReadAllText(ReviewCampPath),ReviewTuning) : FreshRoadPreview();
 
         Campaign FreshRoadPreview()
         {

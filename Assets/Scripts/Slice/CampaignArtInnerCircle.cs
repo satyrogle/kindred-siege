@@ -50,6 +50,12 @@ namespace KindredSiege.Slice
         void ShowCamp()
         {
             if (_modal != null || _page == Page.Fight) return;
+            if (ModernCamp)
+            {
+                RememberCampEntry(false);
+                OpenCampMap();
+                return;
+            }
             LoadPixelKit();
             _campPreviousSelection = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             _campOpen = true;
@@ -171,23 +177,36 @@ namespace KindredSiege.Slice
             yield return null;
             Capture("innercircle-title");
             Check(Click("camp"), "camp opens from title through raycast"); yield return null;
-            Check(_campOpen && _modal != null, "camp modal visible");
-            Check(_campArt != null && _campArt.width == StageW * Px && _campArt.height == StageH * Px, "the camp is drawn at 1x in the stage frame");
-            for (int i = 0; i < PalArtIds.Length; i++)
+            if(ModernCamp)
             {
-                Clip loop = _palLoops[i];
-                Check(loop != null && loop.sheet.frames.Length == 40 && loop.texture.filterMode == FilterMode.Point,
-                    PalArtIds[i] + " camp loop loads with 40 frames and point sampling");
-                Check(Mathf.Approximately(_palImages[i].rectTransform.sizeDelta.x, loop.sheet.frames[0].frame.w), PalArtIds[i] + " stands at 1x");
+                Check(_stationView==_modal && StationArt("camp").width==StageW*Px,"camp map at native stage width");
+                Check(!Click("new"),"camp blocks underlying new-campaign button");
+                Check(Click("map-butcher"),"the Butcher opens the Forge");
+                yield return null;
+                Capture("innercircle-camp-butcher");
+                Check(Click("station-back"),"return to map");
+                yield return null;
             }
-            Check(!Click("new"), "camp blocks underlying new-campaign button");
-            Capture("innercircle-camp");
-            var still = _palImages[0].uvRect;
-            PointAtPal(0, 1.2f);
-            Check(_palImages[0].uvRect != still, "pointing at the Butcher plays his loop");
-            Capture("innercircle-camp-butcher-working");
-            PointAtPal(-1, 0f);
-            Check(_palImages[0].uvRect == still, "the Butcher stands still again when you look away");
+            else
+            {
+                Check(_campOpen && _modal != null, "camp modal visible");
+                Check(_campArt != null && _campArt.width == StageW * Px && _campArt.height == StageH * Px, "the camp is drawn at 1x in the stage frame");
+                for (int i = 0; i < PalArtIds.Length; i++)
+                {
+                    Clip loop = _palLoops[i];
+                    Check(loop != null && loop.sheet.frames.Length == 40 && loop.texture.filterMode == FilterMode.Point,
+                        PalArtIds[i] + " camp loop loads with 40 frames and point sampling");
+                    Check(Mathf.Approximately(_palImages[i].rectTransform.sizeDelta.x, loop.sheet.frames[0].frame.w), PalArtIds[i] + " stands at 1x");
+                }
+                Check(!Click("new"), "camp blocks underlying new-campaign button");
+                Capture("innercircle-camp");
+                var still = _palImages[0].uvRect;
+                PointAtPal(0, 1.2f);
+                Check(_palImages[0].uvRect != still, "pointing at the Butcher plays his loop");
+                Capture("innercircle-camp-butcher-working");
+                PointAtPal(-1, 0f);
+                Check(_palImages[0].uvRect == still, "the Butcher stands still again when you look away");
+            }
             Check(Click("camp-close"), "camp return button works"); yield return null;
             Check(!_campOpen && _modal == null, "camp closes cleanly");
             Check(Click("new"), "new campaign"); yield return null;

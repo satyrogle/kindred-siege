@@ -39,6 +39,8 @@ namespace KindredSiege.Slice
             if(Argument("-ksPairs45Validate")!=null)run=ValidatePairs45();
             if(Argument("-ksPairs45Record")!=null)run=RecordPairs45();
             if(Argument("-ksRules46Validate")!=null)run=ValidateRules46();
+            if(Argument("-ksPortalValidate")!=null)run=ValidatePortalPlayer();
+            if(Argument("-ksCampStationsValidate")!=null)run=ValidateCampStations();
             var runs=new Stack<IEnumerator>();runs.Push(run);
             while(runs.Count>0)
             {
@@ -106,7 +108,12 @@ namespace KindredSiege.Slice
             var rect=button.GetComponent<RectTransform>();
             var pointer=new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(_canvas.worldCamera,rect.TransformPoint(rect.rect.center)),button=PointerEventData.InputButton.Left};
             var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(pointer,hits);
-            if(!button.interactable||hits.Count==0||hits[0].gameObject.GetComponentInParent<Button>()!=button)return false;
+            if(!button.interactable||hits.Count==0||hits[0].gameObject.GetComponentInParent<Button>()!=button)
+            {
+                if(Argument("-ksCampStationsValidate")!=null)
+                    Log("Raycast "+id+" at "+pointer.position+" hit "+(hits.Count==0?"nothing":hits[0].gameObject.name));
+                return false;
+            }
             ExecuteEvents.Execute(button.gameObject,pointer,ExecuteEvents.pointerClickHandler);return true;
         }
         void Capture(string filename)

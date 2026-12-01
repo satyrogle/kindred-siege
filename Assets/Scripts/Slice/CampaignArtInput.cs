@@ -29,7 +29,7 @@ namespace KindredSiege.Slice
         void KeyboardInput()
         {
             if(Input.GetKeyDown(KeyCode.M)){ToggleMute();if(_modal!=null&&_modal.name=="SOUND")ShowSound();}
-            if(Input.GetKeyDown(KeyCode.F8)&&_titleCard==null){ShowSound();return;}
+            if(Input.GetKeyDown(KeyCode.F8)&&_titleCard==null){_stationDetail=false;ShowSound();return;}
             if(_titleCard!=null)return;
             // One dispatcher owns each key press. Starting TitleLife while submitting MENU
             // must not let the new title consume that same Enter again.
@@ -86,7 +86,7 @@ namespace KindredSiege.Slice
             if(key==KeyCode.Escape)
             {
                 if(_campOpen)CloseCamp();
-                else if(_modal!=null)CloseModal();
+                else if(_modal!=null)DismissModal();
                 else if(_targeting){_targeting=false;SelectControl("order-2");}
                 else if(_page==Page.Playback)LeavePlayback();
                 return;
@@ -125,7 +125,7 @@ namespace KindredSiege.Slice
             string id=_page==Page.Tutorial?"start-tutorial":_page==Page.Offers?"offer-0":
                 _page==Page.Squad?"start-fight":_page==Page.Result?"after-result":
                 _page==Page.Fight?"order-0":null;
-            if(_page==Page.ChooseTribe&&_campaign.Choosable().Count>0)id="tribe-"+(_gatesReview?KindredSiege.Sim.Learning.CampaignTribes.BloodridgeId:_campaign.Choosable()[0].Id);
+            if(_page==Page.ChooseTribe&&_campaign.Choosable().Count>0)id="tribe-"+(ForceReviewRoad?KindredSiege.Sim.Learning.CampaignTribes.BloodridgeId:_campaign.Choosable()[0].Id);
             if(_page==Page.Squad&&_squad.Count==0&&_campaign.Reserve.Count>0)id="fighter-"+_campaign.Reserve[0].Id;
             SelectControl(_page==Page.Playback?"pause":id);
         }

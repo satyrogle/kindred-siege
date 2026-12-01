@@ -85,10 +85,14 @@ namespace KindredSiege.Slice
 
         void BuildCampHome()
         {
-            var ground=Resources.Load<Texture2D>("CampaignArt/Camp/camp");
-            if(ground==null)throw new InvalidOperationException("Approved camp background missing");
-            ground.filterMode=FilterMode.Point;
-            Raw(_screen,"Open camp",StageX*Px,StageY*Px,StageW*Px,StageH*Px).texture=ground;
+            if(ModernCamp)DrawCampMap(_screen);
+            else
+            {
+                var ground=Resources.Load<Texture2D>("CampaignArt/Camp/camp");
+                if(ground==null)throw new InvalidOperationException("Approved camp background missing");
+                ground.filterMode=FilterMode.Point;
+                Raw(_screen,"Open camp",StageX*Px,StageY*Px,StageW*Px,StageH*Px).texture=ground;
+            }
             PxHeader("Camp",PxBone,PxGold,new PxLines());
             SetPx(PxLabel(_screen,16,42),"MATERIALS "+_campaign.Materials+"   LADDER RANK "+_campaign.Company.PlayerRank,PxGold);
             PxButton("ladder","LADDER",468,6,76,26,ShowLadder);
@@ -98,7 +102,8 @@ namespace KindredSiege.Slice
             PxButton("camp-run","NEXT RUN",174,62,116,24,()=>Modal("NEXT RUN",NextRun()));
             PxButton("camp-learned","THEY REMEMBER",298,62,146,24,()=>Modal("THEY REMEMBER",TheyLearned()));
             PxButton("omens",OmenButtonLabel(228),452,62,252,24,ShowOmens);
-            for(int i=0;i<PalArtIds.Length;i++)
+            if(ModernCamp) CampFiguresOn(_screen,true);
+            else for(int i=0;i<PalArtIds.Length;i++)
             {
                 var feet=PalFeet[i];var clip=LoadClip("CampLoops/"+PalArtIds[i]+"_camp");
                 var body=Raw(_screen,PalNames[i]+" at work",feet.x-96,feet.y-192,192,192);
@@ -108,7 +113,7 @@ namespace KindredSiege.Slice
                 StartCoroutine(CampHomeLoop(_screen,body,clip));
             }
             var choices=_campaign.Choosable();
-            if(choices.Count>0){var first=_gatesReview?CampaignTribes.Bloodridge:choices[0];PxButton("tribe-"+first.Id,_gatesReview?"BLOODRIDGE ROAD":"START RUN",264,398,192,28,()=>GoAfter(first.Id));}
+            if(choices.Count>0){var first=ForceReviewRoad?CampaignTribes.Bloodridge:choices[0];PxButton("tribe-"+first.Id,ForceReviewRoad?"BLOODRIDGE ROAD":"START RUN",264,398,192,28,()=>GoAfter(first.Id));}
             PxButton("forge","BUTCHER'S FORGE",16,398,216,28,()=>ShowForge());
             PxButton("sound","SOUND",464,398,140,28,ShowSound);
             PxButton("codex","CODEX",612,398,92,28,ShowCodex);
