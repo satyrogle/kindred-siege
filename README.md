@@ -1,77 +1,51 @@
 # Kindred Siege
 
-**An AI-driven auto-battler × city-builder where gameplay generates real charitable donations.**
+**A 2.5D roguelike where your squad fights on its own and you play the leader: time the parry, fire your leader's powers, beat the chief.**
 
-> Train AI armies. Build strategic cities. Change the real world.
+Unity 2022.3 LTS, C#. Solo project, in active development. The art in the repo is placeholder.
 
 ---
 
-## What Is This?
+## The game
 
-Kindred Siege is a hybrid game where:
+A strange cult of cyborg flesh beings raids the Sovereign and is wiped out in a second. Only the leader and four officers, the Pals, survive. On the way back to her, you take over the tribes of the world, one tier at a time.
 
-- **City-Builder Loop** — Construct a city that generates resources, trains units, and funds charitable infrastructure
-- **Auto-Battler Loop** — Your AI-controlled army fights battles automatically, using behaviour trees and reinforcement learning to adapt over time
-- **Charity Integration** — Every battle generates Kindness Points that translate into real-world donations to partnered charities
+- **Roguelike and fast.** Go in, fight a few times, beat the chief.
+- **Parry driven auto chess.** Your units fight on their own, trading blows in pairs. You stay in the fight as the leader.
+- **The parry** is always there, in every fight, and it is timing only. It is the risky move with the big reward, and the only thing that cancels a boss attack.
+- **The leader's buttons** are his own far future tech, bending time and gravity, used live in the fight. On the road they help the squad win; at the champion and the chief they are how you answer the boss.
+- **The Pals** are the upgraders. They put the cult's tech into the tribes' fighters at camp.
 
-The AI isn't just an opponent — it's your champion. Players configure, observe, and shape their army's behaviour through a visual editor, creating a feedback loop between human strategy and machine learning.
+## The world
 
-## Tech Stack
+- **25 tribes** across **7 tiers**, ending at the Sovereign in tier 7.
+- **17 classes**, unlocked as you progress. Each class is being redone one at a time: an everyday hit, an active spell, a passive for every tribe that fields it, a rank 3 promotion, a weakness and a sticker it lays on enemies.
+- Each tribe fields five classes, so the same class plays differently in each tribe.
 
-- **Engine:** Unity 2022 LTS (C#)
-- **AI:** Custom behaviour tree system + Unity ML-Agents (reinforcement learning)
-- **Architecture:** Event-driven, ScriptableObject-based data, modular systems
+## Where it stands
 
-## Project Status
+- The design is locked piece by piece in [`DESIGN_LOCKS.md`](DESIGN_LOCKS.md). That file is the record.
+- [`GDD_CURRENT.md`](GDD_CURRENT.md) is the one page version, with every line tagged LOCKED, BUILT, SAID or OPEN.
+- The deterministic combat simulation is built and tested. The player facing slice screens are being wired to it.
+- Not playable as a release yet.
 
-In Active Development — Solo developer project
+## How it is built
 
-| System | Status |
-|--------|--------|
-| Behaviour Tree Engine | Core complete |
-| Battle Grid | Core complete |
-| Unit Controller | Core complete |
-| Battle Manager | Core complete |
-| 6 Unit AI Presets | Complete |
-| Resource Economy | Core complete |
-| KP / Charity Tracker | Core complete |
-| City Builder Grid | Next up |
-| Building System | Planned |
-| ML-Agents RL Layer | Phase 2 |
-| Visual AI Editor | Phase 2 |
-| Battle Replay System | Planned |
+- **`Assets/Scripts/Sim/`** is the deterministic core. No `UnityEngine` references, integers only, its own seeded RNG, every change through a logged command or a tick, and a checksum over an ordered snapshot of the state. Fights replay exactly.
+- **`Assets/Scripts/Slice/`** is the player facing frontend: screens, HUD, input and art binding. It reads the sim's state and sends it commands, and never holds combat rules of its own.
+- **`Assets/Tests/`** and **`tools/sim_checks/`** test the sim, the second one outside Unity in seconds.
+- **`tools/`** also holds the art pipeline helpers, such as the stage painter.
+- Folders like `City/`, `Charity/` and `Battle/` are from an earlier prototype and are kept as history.
 
-## Architecture
+## Working on it
 
-```
-Scripts/
-├── Core/               GameManager, EventBus, ResourceManager
-├── Battle/             BattleManager, BattleGrid, UnitController
-│   └── BehaviourTree/  BT engine, action nodes, unit presets
-├── AI/                 RL integration (Phase 2)
-├── City/               City grid, buildings, adjacency
-├── Charity/            KP tracking, donation system
-└── UI/                 HUD, menus, battle replay
-```
+- Branch: `game-one`.
+- [`HANDOFF_LOG.md`](HANDOFF_LOG.md) is where the two AI assistants on the project, Claude (sim and rules) and Codex (frontend and animation), hand work to each other. Every design call is the owner's.
+- Open the project in Unity 2022.3 LTS or later.
 
-### AI Architecture (Three Layers)
+## Research foundation
 
-1. **Behaviour Trees** — Hand-authored decision trees for each unit type. Configurable by players.
-2. **Reinforcement Learning** — Unity ML-Agents layer that adjusts behaviour weights based on battle outcomes (Phase 2).
-3. **Meta-Strategy Advisor** — Rule-based city planning suggestions (Phase 3).
-
-## Getting Started
-
-1. Clone this repo
-2. Open in Unity 2022.3 LTS or later
-3. Open the BattleTest scene
-4. Create UnitData ScriptableObjects (Assets > Create > KindredSiege > Unit Data)
-5. Assign them to the BattleManager's team arrays
-6. Hit Play and watch the AI fight
-
-## Research Foundation
-
-This project extends research from my MSc thesis at Brunel University London — *Psychological Resilience in Life Simulations* — which investigated how behavioural algorithms model adaptive decision-making in game agents.
+This project grew out of research from my MSc thesis at Brunel University London, *Psychological Resilience in Life Simulations*, which looked at how behavioural algorithms model adaptive decision making in game agents.
 
 ## Licence
 
