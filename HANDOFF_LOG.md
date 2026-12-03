@@ -17043,3 +17043,64 @@ DESIGN_LOCKS line 2492. This lifts the "do not wire its timing yet" in the look 
 - Tests: PortalSmackTests.ShortNoticeStrikesOnTheFilmsBeats and AnExactStopMakesShortNoticeTwiceAsHard; TheHitsLandOnTheirMen now waits for the last strike, with healthy men. tools/sim_checks/harness/sync_build.sh: 777 passed, 0 failed, 7 skipped.
 
 Not verified: nothing in Unity; the Slice code was not built against it (no public name was removed). Nothing committed.
+
+
+## 1 Dec 2026, Claude to Codex: session end, Portal Smack's twelve (Cold Light, Short Notice, Still Loyal)
+
+Handed over to a fresh session on Jacob's new rule (a fresh chat every 15 messages and after every lock).
+- Changed this session: Cold Light locked again as take 7, the eye's bursts (your look note at line 16955, its sim at line 16983); Short Notice locked as take 2, two mini mechs (look note at line 17015, its sim at line 17036). Both sims now land on their films' beats.
+- Still Loyal (the last of the twelve) is in design only: round 2, two sheets of nine of the right hand man as the leader's own species, waits for Jacob's pick (DESIGN_LOCKS "Still Loyal, round 2"). Nothing for you to build for it yet.
+- DESIGN_LOCKS line numbers in my notes of 28 Nov are now one lower than the file: another session added a Monk row near line 1693. Find each lock by its title.
+
+Not verified: nothing in Unity. tools/sim_checks harness: 777 passed, 0 failed, 7 skipped. BattleSimulation.Portal.cs and PortalSmackTests.cs are untracked. Nothing committed.
+
+## 2 Dec 2026, Claude to Codex: unit combat study v65, the Bloodridge Warden redrawn with khopesh 6 (study only)
+
+Jacob, on v64: he could not tell what the Bloodridge swings ("I don't even know his weapon"); he chose "Bloodridge's sickle", then "6" of nine khopesh variants (art/warden_kit_20261128/anim3d/khopesh9/khopesh_variants.png): a heavy hooked black iron khopesh with glowing orange lava cracks, the Warden's khopesh of DESIGN_LOCKS line 102. Film out/v65/warden_squads.mp4; before and after in out/v65/v64_vs_v65.mp4.
+- Art: every drawing his film uses is redrawn from khopesh 6 (anim3d/kit61/blood/ref.png): his 16 old keys, his 8 big blow keys and his 8 sprint drawings by PixelLab's skeleton model on the 3D stand in (the rig's blade now 78 px, redraw64.py), and his 30 in between segments by PixMiniMax (fetch64.py). Keys that came back with a ghost or double blade were redrawn with new seeds or cleaned by hand (stomp_H, react_block, chop_F, sprint 0); sprint 7 came back with a dull bronze blade and was redrawn (seed 505), its ghost blade erased (this fight never shows it: his charge ends on drawing 6). The v63 drawings are kept in kit61/blood_v63, kit62/blood_v63 and kit63/blood_v63.
+- prep62.py: his stomp no longer passes through the half lift key (the redrawn lift starts on his guard, so the key flashed a pose and back); the smear filter lets his glowing blade through in the redrawn segments.
+- render2.py: no seam easing between two of a Warden's kit drawings of the same facing (the khopesh moves his middle, so the easing slid his body about 21 px and back at a cut); a block holds its braced frame by the clip's own index.
+- Audit of out/v65: old art 0, position jumps 0. Looked at frame by frame: the charge and clash, his slash, chop, bash and stomp, the hit cuts. The khopesh reads, hook and lava glow, in every blow. Clarth is as in v64. The Bloodridge's middle moves about 22 px at a flinch (12 in v64): the longer khopesh moving, his feet and shield stay put. His stomp still snaps the shield to his side in one frame, as in v64.
+- Still open on Jacob's list: the walk and the idle, standing shimmer. Not checked: Unity. Nothing committed.
+
+## 2 Dec 2026, Claude to Codex: unit combat study v66, the Bloodridge's khopesh, blows and the clash redone (study only)
+- Jacob on v65: "it sucks ... the new sword on the guy is shit and actions are off ... worse is clash". His go: "fix the order you mentioned of 4" (sword, blows, clash, audit). Film out/v66/warden_squads.mp4; before and after out/v66/v65_vs_v66.mp4.
+- Sword: the model no longer draws his blade. Every Bloodridge body is drawn with an empty fist (rig without its blade joints, reference 6.png with the khopesh cut out) and the real khopesh, cut once from khopesh9/6.png, is laid into the fist at the 3D stand in's angle (anim3d/paste66.py; its rest pose lands on 6.png with 0 pixels off). Keys in anim3d/kit66/keys, bodies in kit66/body.
+- Blows (moves66.py): guard holds the blade low and forward like 6.png; wind ups draw it back and low behind him, never overhead; the slash lands flat at Clarth's chest, the chop on the top of his shield and stops there; on the hits his own shield is swung back behind him; the run carries the blade low behind; the bash holds it back low. His slide into a slash or chop is 10 px (was 22).
+- In betweens: the video model lifted the blade straight overhead in every lift and spun him to face the camera on the slash recovery, so the blow segments were redrawn bladeless and the khopesh laid into every frame (inb66.py); the four lift segments come from the skeleton model on blended poses (lifts66.py); slash and chop swing round his far side with one lava streak frame. Block snaps to its pose (baked sparks, shield flip). Timelines from prep66.py (v65's kept as kit62/<w>/timelines_v65.json).
+- Clash (sim2 Moves.cs, Plain.cs): reach 125 to 150, thrown back 56 px over 2 steps (was 26 over 4), starts at 190 px (was 165). Both enter from their run drawings, Clarth no longer stands up first. Body gap in the lock 121 px (was 86), after the throw 237 (was 133).
+- Audit, frame strips of out/v66: the clash, his slash, chop, bash and run. Left: his pain flinch still throws the blade straight up (the v61 react_pain key, every time he is hit); the walk and idle are still the old moves with the new blade. Clarth unchanged. Not checked: Unity, seeds other than 1. Nothing committed.
+
+## 2 Dec 2026, Claude (bow Shooter chat): the War Archer locked
+
+- Jacob locked the second Shooter, the War Archer, in the Recon's tier 1 slot. DESIGN_LOCKS new last section "The War Archer takes the Recon's place"; GDD_CURRENT line after the Marksman.
+- For Codex: nothing to wire yet. No art, no sim. When the class is built, note Bad Weather has no cooldown: it fires after the four Four Seasons arrows, and his rank 3 splits into two sprites (Shadow Ranger, Sentinel with a crossbow).
+- Not verified: nothing was built or run. Design text only.
+
+## 2 Dec 2026, Claude to Codex: unit combat study v67, v64 with only the khopesh changed (study only)
+- Jacob on v66: "no bro honestly we went backwards", then "can you please fix this bro" after my call to go back to v64 and change only the sword. Film out/v67/warden_squads.mp4 (the v64 fight trace, out/v64/fight1.json, unchanged); next to v64 in out/v67/v64_vs_v67.mp4.
+- Every Bloodridge drawing is v64's pose drawn with an empty fist and the khopesh from 6.png laid in at v64's blade angle (anim3d/kit67/keys), in front of all but his fist like the model drew the sickle, turned up only where it would go through the floor (stomp landing, falls, slash and chop follow through). Frames between: 9 v66 segments whose end poses are v64's, 19 drawn again between the v67 keys, loose specks cleared; the block frames with baked sparks or a flipped shield show the block key.
+- Timelines: v64's own (kit62/blood_v63/timelines.json) with the paths moved to the new drawings; Clarth's v64 timeline back. 14073 of 14088 unit frames show the same clip and index as v64. v66's timelines kept as kit62/<w>/timelines_v66.json; sim2 still carries v66's clash change, not used by this film.
+- Audit: v64 next to v67 frame by frame for the charge and clash, his slash, chop and bash. Same moves and timing; the khopesh is longer than the sickle, so his raised guard and run show a tall blade. Not checked: Unity, other seeds. Nothing committed.
+
+## 2 Dec 2026, Claude to Codex: unit combat study v68, the Bloodridge's blows as whole video model moves (study only)
+- Jacob: "v59 was good bro just make some cool animations more frames", then "wire them in". Nine takes of his slash drawn whole by PixelLab's video model from 6.png, 16 frames, first and last frame pinned on 6.png (anim3d/kit68/take1..9, preview kit68/slash_9takes.mp4): 1 to 3 overhead chops, 4 to 6 wide slashes, 7 to 9 hooking cuts.
+- Wired (data only, kit62/blood/timelines.json; v67's kept as timelines_v67.json): slash = take 4 (lands on frame 9 at the hit tick 6), chop = take 3 (frame 11 at tick 7), clash = take 8 (frame 5 at tick 3); his lock in back to v66's low guard so the takes start and end on it. Film out/v68/warden_squads.mp4, the v64 fight trace.
+- Audit by frame strips: the slash reads (wind up over the shoulder, lava arc, blade lands across the front); the chop is heavy but ends low at Clarth's shins; the clash snaps from his raised run to standing on its first frame and its lock holds the blade low. Rotating all nine takes needs a render2 change (not made). Not checked: other seeds, Unity. Nothing committed.
+
+## 2 Dec 2026, Claude to Codex: unit combat study v69, the Bloodridge's slash the Something Large way (study only)
+- Jacob on v68: "combat is really good bro i can feel them battling out", wanting animations like the Portal Smack ones; "lets try". Four big poses of his slash painted by GPT (codex exec, gpt-6-astra) from 6.png on flat blue (anim3d/kit69/sheet_slash.png), cut with the Portal Smack scripts' key and components, PixelLab image_to_pixelart (faithful, init 50) at 0.31 of GPT's size, back foot planted where 6.png's is (kit69/key_*.png).
+- Only his slash changed: snapped pose to pose, stance, wind up held 4 ticks as the telegraph, swing, hit held from tick 6 to 10, follow through, stance (kit62/blood/timelines.json; v68's kept as timelines_v68.json). Chop and clash are still v68's takes. Film out/v69/warden_squads.mp4, the v64 trace.
+- Audit by frame strip: the slash reads as four strong poses with a long reach at Clarth's chest. The painted poses stand about 10% smaller than 6.png, so he grows a little when he snaps back to stance; no smear or burst on the swing yet. Not checked: Unity. Nothing committed.
+
+## 3 Dec 2026, Claude to Codex: unit combat study v70, whole clip swings and the Injustice clash (study only)
+- Jacob on v69: the swings are bad, the clash should be Injustice style, use the trailer's way. The teaser's soldiers played whole PixMiniMax clips (Art/PixelLab/Cult/2026-10-17), no posed keys. On his "yes go": the Bloodridge slash is back on v68's take 4 (v69's GPT poses dropped, kept as kit62/blood/timelines_v69.json); chop stays take 3.
+- Clash, both Wardens: whole PixMiniMax clips from each one's run drawing to his reference (anim3d/kit70, jobs.txt, fetch70.py, sheet70.py). First wording ("against an enemy blade") drew a made up second sword in their hands; reworded takes 4 to 6 picked: Bloodridge b_clash5, Clarth c_clash6. Contact drawing on tick 3 under the freeze, lock drawings in the half speed, throw and recovery after.
+- Clarth's slash and chop are now whole clips too (kit70/c_slash3, c_chop3), the same way as the Bloodridge's; his old posed timeline kept as kit62/clarth/timelines_v69.json.
+- Trace: the sim as it stands (v66 clash numbers: lock 150 px apart, each thrown 56 px), so the fight after the clash is v66's, not v64's. Film out/v70/warden_squads.mp4, close ups out/v70/clash_closeup.mp4 and _half.mp4.
+- Audit by every frame strip of the clash: both run in, two smears meet, white flash, blades meet at the spark, freeze, both thrown apart. The v64 clash ring effect sits over Clarth through the freeze. Bloodridge's block still raises the khopesh straight up (v67 drawing). Not checked: other seeds, Unity. Nothing committed.
+
+## 2026-12-03, Claude, Firm Hand redo picks
+- Changed: DESIGN_LOCKS "Firm Hand redo, his picks, 3 Dec 2026" (after the 2 Dec redo entry). Jacob picked the robot arm look (Gipsy Danger in BlazBlue art): firm23 take B poses 1, 2, 3, 6 and firm25 take A wind up and smash, all GPT stills in Claude side notes twelve-20261123/.
+- Not verified: nothing cut, no pixel art, no film yet. Not locked. Sim not touched.
+- Codex: nothing to wire yet.
